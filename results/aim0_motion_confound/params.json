@@ -2,12 +2,12 @@
   "analysis": "Aim 0 window validation (prototype session)",
   "session_id": "4d8c7767-981c-4347-8e5e-5d5fffe38534",
   "branch": "explore/encoding-dynamics",
-  "git_commit": "8fa3a9ef12603727de88b1d3800587bb95cb668c",
+  "git_commit": "a108708da0d02772a1994b30d10b7cebf3816234",
   "inputs": {
-    "spike_counts_npz": "D:\\Ephys_analysis\\ibl-population-dynamics\\results\\prototype_sessions\\4d8c7767-981c-4347-8e5e-5d5fffe38534\\stimulus_aligned_spike_counts.npz",
-    "spike_times_npz": "D:\\Ephys_analysis\\ibl-population-dynamics\\results\\prototype_sessions\\4d8c7767-981c-4347-8e5e-5d5fffe38534\\selected_unit_spike_times.npz",
-    "valid_trials_csv": "D:\\Ephys_analysis\\ibl-population-dynamics\\results\\prototype_sessions\\4d8c7767-981c-4347-8e5e-5d5fffe38534\\valid_trials_metadata.csv",
-    "v1_reference_timecourse": "D:\\Ephys_analysis\\ibl-population-dynamics\\results\\cross_session_MOs\\session_results\\4d8c7767-981c-4347-8e5e-5d5fffe38534\\onset\\onset_timecourse.csv",
+    "spike_counts_npz": "results/prototype_sessions/4d8c7767-981c-4347-8e5e-5d5fffe38534/stimulus_aligned_spike_counts.npz",
+    "spike_times_npz": "results/prototype_sessions/4d8c7767-981c-4347-8e5e-5d5fffe38534/selected_unit_spike_times.npz",
+    "valid_trials_csv": "results/prototype_sessions/4d8c7767-981c-4347-8e5e-5d5fffe38534/valid_trials_metadata.csv",
+    "v1_reference_timecourse": "results/cross_session_MOs/session_results/4d8c7767-981c-4347-8e5e-5d5fffe38534/onset/onset_timecourse.csv",
     "dandi_version": "0.260309.1324"
   },
   "constants": {

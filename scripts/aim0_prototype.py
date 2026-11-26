@@ -582,11 +582,20 @@ def main() -> None:
         "branch": "explore/encoding-dynamics",
         "git_commit": git_commit(),
         "inputs": {
-            "spike_counts_npz": str(config.PROTOTYPE_DIR / "stimulus_aligned_spike_counts.npz"),
-            "spike_times_npz": str(config.PROTOTYPE_DIR / "selected_unit_spike_times.npz"),
-            "valid_trials_csv": str(config.PROTOTYPE_DIR / "valid_trials_metadata.csv"),
-            "v1_reference_timecourse": str(
-                config.CACHED_SESSIONS_DIR / config.PROTOTYPE_SESSION_ID / "onset" / "onset_timecourse.csv"
+            "spike_counts_npz": config.rel_path(
+                config.PROTOTYPE_DIR / "stimulus_aligned_spike_counts.npz"
+            ),
+            "spike_times_npz": config.rel_path(
+                config.PROTOTYPE_DIR / "selected_unit_spike_times.npz"
+            ),
+            "valid_trials_csv": config.rel_path(
+                config.PROTOTYPE_DIR / "valid_trials_metadata.csv"
+            ),
+            "v1_reference_timecourse": config.rel_path(
+                config.CACHED_SESSIONS_DIR
+                / config.PROTOTYPE_SESSION_ID
+                / "onset"
+                / "onset_timecourse.csv"
             ),
             "dandi_version": "0.260309.1324",
         },

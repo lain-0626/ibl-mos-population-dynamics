@@ -269,12 +269,16 @@ jupyter lab notebooks
 | 4b | `04b_extract_prototype_session` (MOs) | step 2 outputs, DANDI | `results/prototype_sessions/4d8c7767-981c-4347-8e5e-5d5fffe38534/` (5 files) |
 | 5b | `05b_single_session_population_dynamics_MOs` | step 4b outputs | `results/figures/Secondary_motor_area_4d8c7767/` |
 | 6 | `06_cross-session_batch_analysis_MOs` | step 2 outputs, DANDI | `results/cross_session_MOs/` |
+| 7 | `07_aim0_window_validation` (explore branch only) | Aim 0 outputs | none (read-only QC notebook) |
 
 - After step 2 the *3 → 4a → 5a* (VISp) and *4b → 5b* (MOs) branches are independent.
 - Step 6 is independent of the 4/5 branch: it re-extracts every MOs session itself and
   caches per-session intermediates under `results/cross_session_MOs/session_results/`
   (git-ignored).
 - Steps `03`, `05a` and `05b` do not read from DANDI; they only need local files.
+- Step `07` exists only on the `explore/encoding-dynamics` branch. It is a thin reader/QC
+  notebook for the Aim 0 deliverables; the actual pipeline is
+  `scripts/aim0_prototype.py` + `scripts/aim0_cohort.py` (see below).
 
 ### 4. Final figures
 
@@ -295,9 +299,14 @@ of the repository in another location requires updating those constants.
 
 ```text
 ibl-mos-population-dynamics/
+├── AGENTS.md           # working contract / output conventions (explore branch)
 ├── notebooks/          # Analysis notebooks
 │   └── archive/        # Exploratory notebooks kept for reference (not part of the pipeline)
+├── docs/               # Research plan and decision records (explore branch)
+├── src/                # Reusable analysis modules (explore branch, e.g. src/iblmos)
+├── scripts/            # Reproducible standalone analyses (explore branch, Aim 0)
 ├── results/            # Intermediate tables and notebook-generated figures
+│   └── aim0_motion_confound/   # Aim 0 window-validation deliverables (explore branch)
 ├── final_project/
 │   ├── figures/        # Final Figures 1–4
 │   └── scripts/        # Scripts for assembling final figures
@@ -307,6 +316,31 @@ ibl-mos-population-dynamics/
 ```
 
 `cache/` (the local DANDI read cache) is created at run time and is git-ignored.
+The `docs/`, `src/`, `scripts/` directories, `AGENTS.md` and `results/aim0_motion_confound/`
+exist on the `explore/encoding-dynamics` branch and are not part of the v1.0 pipeline.
+
+## Exploration branch: Aim 0 window validation
+
+The `explore/encoding-dynamics` branch asks how task variables are encoded in single-trial
+MOs population trajectories. Before any encoding claim it validates the v1.0 80–560 ms
+contrast effect against movement/RT confounds (`results/aim0_motion_confound/`):
+
+- v1.0 is reproduced to machine precision (per-session onset timecourses and the
+  cross-subject contrast-slope cluster).
+- The v1.0 raw-RMS metric cannot be used for a premotor recomputation (its sampling-noise
+  floor inflates when trials drop); a noise-corrected energy metric shows the effect
+  survives RT matching but the continuous 80–560 ms premotor window is not testable
+  (coverage collapses after ~0.1 s).
+- Verdict: **B (qualified)** — "encoding" claims are restricted to the movement-safe early
+  window; late dynamics are reported as movement-related.
+
+One-page verdict: [`results/aim0_motion_confound/memo.md`](results/aim0_motion_confound/memo.md).
+Reproduce with:
+
+```bash
+python scripts/aim0_prototype.py
+python scripts/aim0_cohort.py
+```
 
 ## Data availability
 

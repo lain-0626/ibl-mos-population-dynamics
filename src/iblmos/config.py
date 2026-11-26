@@ -57,6 +57,17 @@ CLUSTER_RANDOM_SEED = 20260812
 ONSET_START_S = 0.0
 ONSET_END_S = 0.8
 
+# ---------------------------------------------------------------- helpers
+def rel_path(path: Path | str) -> str:
+    """Repo-relative POSIX path for provenance files (no machine-specific paths)."""
+
+    p = Path(path)
+    try:
+        return p.resolve().relative_to(REPO_ROOT).as_posix()
+    except ValueError:
+        return p.as_posix()
+
+
 # ---------------------------------------------------------------- figure style
 FIG_DPI = 300
 PALETTE = {

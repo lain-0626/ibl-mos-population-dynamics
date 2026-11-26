@@ -49,7 +49,14 @@ def panel_label(ax, label: str) -> None:
 
 
 def save_figure(fig, directory: Path, stem: str) -> None:
+    """Save PNG + SVG with deterministic SVG metadata (clean git diffs on re-run)."""
+
     directory.mkdir(parents=True, exist_ok=True)
+    plt.rcParams["svg.hashsalt"] = "iblmos"
     fig.savefig(directory / f"{stem}.png", bbox_inches="tight")
-    fig.savefig(directory / f"{stem}.svg", bbox_inches="tight")
+    fig.savefig(
+        directory / f"{stem}.svg",
+        bbox_inches="tight",
+        metadata={"Date": None},
+    )
     plt.close(fig)
