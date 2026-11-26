@@ -1,0 +1,180 @@
+# AGENTS.md — IBL MOs population dynamics / encoding
+
+This file is the working contract for any agent (or human) working in this repository.
+Read it before touching code, data, or `results/`. It is not a prompt: it states
+non-negotiable rules, the current plan, and where things live.
+
+## 1. Project
+
+This repository analyzes public IBL Brain-Wide Map electrophysiology (DANDI 000409,
+version `0.260309.1324`) in mouse secondary motor cortex (MOs). The `main` branch
+(tag `v1.0`) documents a descriptive result: visual contrast scales the magnitude and
+temporal emergence of stimulus-side-associated population dynamics (positive
+contrast-slope cluster roughly 80–560 ms after stimulus onset).
+
+The `explore/encoding-dynamics` branch asks a different, stronger question: how task
+variables (evidence, prior, choice, movement) are encoded in single-trial population
+trajectories, their geometry, and their dynamics — and how a downstream readout could
+consume that information. The current plan is `docs/research-plan.md` (draft until
+tagged `plan-v0.2`). The long-form background report lives in the project's Obsidian
+vault; `docs/research-plan.md` is the canonical, citable version.
+
+## 2. Hard rules
+
+- `data/`, `*.nwb`, and `cache/` are **read-only**. Never modify or delete raw NWB
+  files. All derived data must be written to a new file under `results/`.
+- Never commit secrets, API keys, `.credentials.yaml`, or tokens. Never paste them into
+  notebooks, Markdown, or chat.
+- **Do not commit to `main`.** Work on `explore/...`, `analysis/...`, or `paper/...`;
+  keep `main` reproducible. `main` moves only by reviewed merge.
+- Do not overwrite existing files under `results/` that produced published figures.
+  New analyses go to new directories (e.g. `results/aim0_motion_confound/`).
+- Do not install heavy dependencies (torch, spikeinterface, LFADS, CEBRA) without
+  asking. Light, pinned packages (`statsmodels`, `scikit-learn`, `scipy`) may be added
+  to `environment.yml` on a branch first.
+- Do not delete or rewrite notebooks in `notebooks/archive/`.
+- Do not silently change the analysis plan. Record changes and rationale in a commit
+  or a dated note; confirmatory vs exploratory must stay labeled.
+- Speed and honesty over pretty results: if a control contradicts the hypothesis, say
+  so explicitly and stop building on it until resolved.
+
+## 3. Repo map
+
+```text
+ibl-population-dynamics/
+├── AGENTS.md              # this file
+├── README.md              # v1.0 publication description
+├── docs/research-plan.md  # current plan (v0.2 draft → tag plan-v0.2)
+├── notebooks/             # pipeline, run from this directory (Path.cwd().parent = repo root)
+│   └── archive/           # early exploration, not part of the pipeline
+├── src/                   # new modular analysis code (create it; keep notebooks thin)
+├── scripts/               # standalone reproducible analyses (new work goes here)
+├── results/               # tracked summary tables/figures; heavy intermediates gitignored
+├── final_project/scripts/ # figure assembly (absolute paths from the original machine)
+├── cache/remfile/         # DANDI read cache (gitignored)
+└── data/                  # local raw data (gitignored, currently empty)
+```
+
+- `results/prototype_sessions/<session-id>/` holds the two extracted prototype sessions
+  (`4d8c7767…` MOs with 135 units; `e349a2e7…` VISp). These CSVs/NPZs are the input for
+  all single-session work.
+- `results/cross_session_MOs/session_results/<session-id>/` is a gitignored local cache
+  of all 22 eligible MOs sessions (extracted trials + spike times). Prefer reusing it
+  over re-downloading; never edit it.
+- `results/cross_session_MOs/tables/` holds the cross-session summary tables. Treat
+  them as the v1.0 reference values when reproducing.
+
+## 4. Data and variables
+
+- DANDI **000409**, version **0.260309.1324**, public; stream via `dandi` + `remfile`;
+  cache in `cache/remfile/`. No credentials needed.
+- Trials: `gabor_stimulus_contrast` (0/6.25/12.5/25/100), `gabor_stimulus_side`
+  (left/right), `mouse_wheel_choice` (clockwise/counter_clockwise),
+  `probability_left` (0.2/0.5/0.8), `block_type`, `reaction_time_s`,
+  `wheel_movement_onset_time`, `choice_registration_time`, `feedback_time`,
+  `is_mouse_rewarded`.
+- Valid trials: required events present and reaction time in **0.08–2.0 s**
+  (`valid_trials_metadata.csv` for the prototype sessions).
+- Units: `ibl_quality_score == 1.0`; spike times aligned to stimulus onset; **20 ms**
+  bins; window **−0.5 to 1.0 s**; baseline **−0.35 to −0.15 s**; per-unit normalized
+  in the existing analysis.
+- Main contrast analysis uses the four non-zero contrasts. **0% contrast trials are not
+  bad trials**: they are the prior-only baseline and are required for Aim 1+.
+- Error trials are not to be discarded: low-contrast errors and 0% trials are the
+  natural experiment for dissociating stimulus, choice, and movement.
+- Verify the clockwise/counter_clockwise ↔ left/right mapping per session against
+  `is_mouse_rewarded` before using choice. It is verified for `4d8c7767` (clockwise→left,
+  100% agreement) but must not be assumed constant across sessions.
+- Cohort: 22 eligible MOs sessions / 18 subjects; median 47 units/session; only
+  10/22 sessions have ≥50 units. LDS/geometry main analyses are limited to those 10.
+
+## 5. Statistical standards
+
+- Unit of inference is the **subject**, not the session. Average repeated sessions per
+  subject or use mixed-effects models. Report subject-level effects with CIs.
+- Cross-validate **by trial**, never by time bin (adjacent bins are highly correlated).
+  Use split-half estimation for geometry (axes, rotations, subspaces) and evaluate on
+  held-out trials. No double dipping.
+- Report effect sizes and bootstrap CIs, not only p values. Correct for multiple
+  comparisons (cluster-based permutation for time series, FDR otherwise).
+- Never select hyperparameters and evaluate on the same data. Nested CV or a held-out
+  session set.
+- Label analyses as confirmatory vs exploratory. The pre-registered plan is tagged
+  `plan-v0.2`; deviations need a dated note.
+- Lexicon: write "task-variable encoding", not "sensory encoding", unless the control
+  genuinely isolates sensory evidence.
+
+## 6. Output conventions
+
+- Every new results directory contains `README.md` (one-sentence finding) and
+  `params.json` (inputs, DANDI version, seeds, package versions, git commit).
+- Figures: 300 dpi PNG + SVG; state n (sessions/subjects/trials) in the caption.
+- Tables: CSV with a `README.md` describing columns and provenance.
+- No absolute paths in new code; resolve paths from the repo root.
+- Reproducible analyses should be a script in `scripts/` (or a module in `src/`) that
+  can be re-run from the repo root — not a hand-clicked notebook.
+
+## 7. Commands
+
+```powershell
+# Python (project environment)
+D:\ANACONDA\envs\neuro\python.exe -c "import pynwb, dandi, sklearn, scipy, pandas; print('ok')"
+
+# Run an analysis script from the repo root
+cd D:\Ephys_analysis\ibl-population-dynamics
+D:\ANACONDA\envs\neuro\python.exe scripts\<script>.py
+
+# Jupyter (must run from notebooks/)
+cd D:\Ephys_analysis\ibl-population-dynamics
+jupyter lab notebooks
+```
+
+## 8. Before you change something
+
+- Read `README.md`, `docs/research-plan.md`, and this file.
+- For a new analysis, state: question → data → method → metric → controls → expected
+  outcome → how it could fail.
+- For a code change, run the smallest relevant check and report what you ran.
+- If a result contradicts the current hypothesis, say so explicitly; do not bury it.
+
+## 9. Current focus and priorities (branch `explore/encoding-dynamics`)
+
+| Priority | Task | Type | Gate |
+|---|---|---|---|
+| **P0-a** | Branch isolation + this AGENTS.md | protective | done when `main` untouched and rules committed |
+| **P0-b** | **Aim 0 — window validation** | critical path | does the 80–560 ms contrast effect survive a movement-safe window? |
+| P1 | Aim 1 encoding pilot on 6 sessions (mixed high/low unit counts) | exploratory | variance decomposition + per-session error-trial counts |
+| P2 | Aim 2/3 geometry & dynamics on the 10 sessions with ≥50 units | deepening | axis stability, model identifiability |
+| P3 | Aim 4/5, literature, knowledge base | extension | only after P0/P1 pass |
+
+**Aim 0 execution definition** (details in `docs/research-plan.md` §Aim 0), on prototype
+session `4d8c7767…` first, then a small session subset:
+
+1. Reproduce the original result: stimulus-aligned, all valid trials, 20 ms bins, left–right
+   RMS separation and contrast-slope timecourse (four non-zero contrasts).
+2. **Premotor window**: at each time `t`, keep only trials with `RT > t + 100 ms`; recompute
+   separation and contrast slope; also plot available trial count `n(t)` per contrast.
+3. **Movement-onset alignment**: align to wheel movement onset and test whether separation
+   exists before movement.
+4. **RT matching / stratification**: match left/right trials by RT, or include RT as a
+   covariate; then re-examine the contrast effect.
+5. **Error trials**: on 6.25%-contrast error trials, test whether the population projection is
+   closer to the stimulus side or the choice side.
+
+Deliverable: **one-page memo + 3 figures** (original vs premotor; `n(t)`; movement-aligned)
+and one explicit verdict:
+
+- **A** — effect robust in the premotor window → proceed to Aim 1 as planned.
+- **B** — effect only late/post-movement → rewrite H2/H3, restrict "encoding" to the
+  premotor window, or pivot to "movement-related evidence–action coupling".
+- **C** — effect essentially disappears → the existing conclusion may be a movement
+  artifact; do not build an encoding story on it; redefine the question first.
+
+**P1 boundary (anti-overexpansion)**: Aim 1 pilot is **6 sessions only**, spanning high and
+low unit counts. For every session, first record: unit count, 6.25%-contrast error count,
+0%-contrast trial count, and fraction of slow errors truncated by the 2 s upper RT bound.
+
+## 10. Current status (update when the branch state changes)
+
+- `2026-11-26`: branch `explore/encoding-dynamics` created from clean `main`; AGENTS.md
+  and `docs/research-plan.md` (v0.2 draft) added. Aim 0 in progress.
