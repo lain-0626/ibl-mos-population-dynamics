@@ -87,6 +87,39 @@ Verdict:
 
 Go/no-go: verdict recorded; plan revised accordingly and tagged `plan-v0.2`.
 
+**Aim 0 result (recorded 2026-11-27, verdict B — qualified).** Full memo:
+`results/aim0_motion_confound/memo.md`; numbers: `stats.json`, `cohort_stats.json`;
+figures: `results/aim0_motion_confound/figures/fig1-4`.
+
+- v1.0 was reproduced to machine precision (22/22 sessions' onset timecourses ≤ 9.7e-17;
+  18-subject slope matrix ≤ 4.9e-9; cross-subject raw cluster 0.06–0.56 s, mass
+  140.643690 vs 140.643686).
+- The v1.0 raw-RMS metric cannot be used for a premotor recomputation: its sampling-noise
+  floor inflates when trial numbers drop (prototype naive premotor slope 5.2x larger).
+- With a noise-corrected energy metric the effect is real and survives RT matching
+  (cluster 0.08–0.54 s at RT 150–350 ms, p=0.0005) and is positive at the subject level in
+  the premotor window (14/17 subjects, Wilcoxon p=5.6e-4). However, the continuous
+  80–560 ms cluster cannot be reproduced in a clean premotor window because trial coverage
+  collapses: full-subject coverage only to 0.05 s, ≥12 subjects to 0.09 s (coverage-tolerant
+  cluster after that: one bin, p=0.094). At 100% contrast, 90.6% of trials have moved by
+  560 ms and only 6.3% of trials survive in the window.
+- Error trials (6.25% contrast, n=51) are inconclusive (stimulus-side projection 56.9%,
+  p=0.40; equal-n centroid 46.3%, CI 37–57%); 20.5% of errors are truncated by the 2 s RT
+  bound across the cohort.
+
+**Consequences for the plan (proposed, to be frozen with `plan-v0.2`):**
+
+1. H2/H3 are restricted: "encoding" claims apply to the movement-safe early window
+   (recommended primary window ≤ 310 ms after stimulus, baseline −0.35 to −0.15 s); late
+   dynamics (>~300–400 ms) are reported as movement-related evidence–action coupling, not
+   as evidence accumulation.
+2. Aim 1 uses the movement-safe window as primary and reports the full 0–560 ms window
+   descriptively; both stimulus-aligned and movement-aligned results are shown.
+3. The primary metric for movement-safe analyses is the noise-corrected separation energy;
+   raw RMS is kept only for v1.0 comparability.
+4. Aim 1 error-trial analyses must account for the RT > 2 s truncation selection bias
+   (median 20.5% of errors across sessions).
+
 ### Aim 1 — Single-trial encoding model and variance decomposition (months 1–3)
 
 Goal: which task variables explain population activity, when, and how much — separating
@@ -203,8 +236,10 @@ Cadence: biweekly results–decision log; monthly go/no-go review.
 - [x] `AGENTS.md` at repo root.
 - [ ] Aim 0: prototype-session recomputation (original vs premotor, movement-aligned,
       RT-matched, error trials) → memo + 3 figures + verdict.
+      **Done 2026-11-27 — verdict B (qualified), see the Aim 0 result block above.**
 - [ ] Per-session QC table (unit count, 6.25% error count, 0% trial count, 2 s
       truncation fraction) for the 22 eligible sessions.
-- [ ] Freeze plan v0.2 (tag) after the Aim 0 verdict.
+      **Done — `results/aim0_motion_confound/tables/cohort_session_qc.csv`.**
+- [ ] Freeze plan v0.2 (tag) after the Aim 0 verdict. **Pending review.**
 - [ ] Aim 1 pilot on 6 sessions (mixed unit counts) with `src/` minimal module
       (trial/unit loader, design matrix, ridge encoding, trial-wise CV).

@@ -177,4 +177,11 @@ low unit counts. For every session, first record: unit count, 6.25%-contrast err
 ## 10. Current status (update when the branch state changes)
 
 - `2026-11-26`: branch `explore/encoding-dynamics` created from clean `main`; AGENTS.md
-  and `docs/research-plan.md` (v0.2 draft) added. Aim 0 in progress.
+  and `docs/research-plan.md` (v0.2 draft) added.
+- `2026-11-27`: **Aim 0 (window validation) module complete — verdict B (qualified).**
+  Results in `results/aim0_motion_confound/` (memo, 4 figures, tables, stats, per-session
+  QC). v1.0 reproduced to machine precision; raw-RMS premotor recompute is invalid due to
+  sampling-noise-floor inflation; noise-corrected energy effect survives RT matching but
+  the continuous 80–560 ms premotor window is not testable (coverage collapses >0.1 s).
+  Pending: review of the proposed H2/H3 rewrite and `plan-v0.2` freeze; then Aim 1 pilot
+  on 6 sessions. No encoding model has been fitted yet.

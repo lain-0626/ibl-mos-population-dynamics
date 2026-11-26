@@ -1,0 +1,269 @@
+{
+  "reproduction": {
+    "spike_counts_max_abs_diff": 0.0,
+    "onset_separation_max_abs_diff_by_contrast": {
+      "6.25": 8.326672684688674e-17,
+      "12.5": 8.326672684688674e-17,
+      "25.0": 9.71445146547012e-17,
+      "100.0": 8.326672684688674e-17
+    },
+    "n_valid_trials_total": 545,
+    "n_nonzero_contrast_trials": 478,
+    "n_units": 135,
+    "v1_reference_timecourse_matched": true
+  },
+  "availability": {
+    "last_time_premotor_all_contrasts_min3_per_side_s": 0.99,
+    "last_time_premotor_all_contrasts_min10_per_side_s": 0.17000000000000004,
+    "legacy_window_min_n_by_contrast": [
+      {
+        "contrast": 6.25,
+        "n_eligible_min": 64,
+        "n_left_min": 22,
+        "n_right_min": 42,
+        "fraction_remaining_min": 0.5614035087719298
+      },
+      {
+        "contrast": 12.5,
+        "n_eligible_min": 23,
+        "n_left_min": 10,
+        "n_right_min": 13,
+        "fraction_remaining_min": 0.24210526315789474
+      },
+      {
+        "contrast": 25.0,
+        "n_eligible_min": 22,
+        "n_left_min": 9,
+        "n_right_min": 13,
+        "fraction_remaining_min": 0.15492957746478872
+      },
+      {
+        "contrast": 100.0,
+        "n_eligible_min": 8,
+        "n_left_min": 5,
+        "n_right_min": 3,
+        "fraction_remaining_min": 0.06299212598425197
+      }
+    ],
+    "fraction_moved_at_560ms": {
+      "6.25": 0.39473684210526316,
+      "12.5": 0.7052631578947368,
+      "25.0": 0.823943661971831,
+      "100.0": 0.905511811023622
+    }
+  },
+  "metric_comparison": {
+    "raw_rms_original": {
+      "legacy_window_slope": {
+        "lo_s": 0.07,
+        "hi_s": 0.55,
+        "mean": 0.01477182304859163,
+        "se": 0.0010391950138060805,
+        "ci_lo": 0.012735000821531712,
+        "ci_hi": 0.016808645275651547
+      },
+      "early_window_slope": {
+        "lo_s": 0.07,
+        "hi_s": 0.31,
+        "mean": 0.018707908548059936,
+        "se": 0.001505592241365614,
+        "ci_lo": 0.015756947754983333,
+        "ci_hi": 0.02165886934113654
+      }
+    },
+    "raw_rms_premotor": {
+      "legacy_window_slope": {
+        "lo_s": 0.07,
+        "hi_s": 0.55,
+        "mean": 0.0761674700038774,
+        "se": 0.006370312985952362,
+        "ci_lo": 0.06368165655141077,
+        "ci_hi": 0.08865328345634403
+      },
+      "early_window_slope": {
+        "lo_s": 0.07,
+        "hi_s": 0.31,
+        "mean": 0.06082878543862277,
+        "se": 0.006291950876194948,
+        "ci_lo": 0.048496561721280675,
+        "ci_hi": 0.07316100915596488
+      }
+    },
+    "energy_original": {
+      "early_window_slope": {
+        "lo_s": 0.07,
+        "hi_s": 0.31,
+        "mean": 0.0068927502270699275,
+        "se": 0.0006561251032097219,
+        "ci_lo": 0.005606745024778872,
+        "ci_hi": 0.008178755429360982
+      },
+      "legacy_window_slope": {
+        "lo_s": 0.07,
+        "hi_s": 0.55,
+        "mean": 0.005746264798346342,
+        "se": 0.0004535578009236177,
+        "ci_lo": 0.0048572915085360515,
+        "ci_hi": 0.006635238088156633
+      }
+    },
+    "energy_premotor": {
+      "early_window_slope": {
+        "lo_s": 0.07,
+        "hi_s": 0.31,
+        "mean": 0.007855937774036736,
+        "se": 0.003654474803429518,
+        "ci_lo": 0.0006931671593148813,
+        "ci_hi": 0.01501870838875859
+      },
+      "legacy_window_slope": {
+        "lo_s": 0.07,
+        "hi_s": 0.55,
+        "mean": 0.0051771348259311975,
+        "se": 0.0024449590297416553,
+        "ci_lo": 0.00038501512763755314,
+        "ci_hi": 0.009969254524224841
+      }
+    },
+    "note": "Raw RMS is the v1.0 metric but its sampling-noise floor inflates when n drops, so premotor raw slopes are not interpretable; the noise-corrected energy slope is the fair premotor comparison."
+  },
+  "rt_control": {
+    "n_trials_nonzero": 478,
+    "n_rt_matched_lr": 333,
+    "n_common_rt_window_150_350ms": 229,
+    "common_rt_window_trials_by_contrast": {
+      "6.25": 19,
+      "12.5": 41,
+      "25.0": 86,
+      "100.0": 83
+    },
+    "median_rt_by_contrast": {
+      "6.25": 0.7578676412076675,
+      "12.5": 0.3280961321428322,
+      "25.0": 0.24748330816038333,
+      "100.0": 0.190822456794649
+    },
+    "median_rt_left_right_by_contrast": {
+      "6.25": {
+        "left": 0.5174636156476851,
+        "right": 0.9536758829792689
+      },
+      "12.5": {
+        "left": 0.31362148042569515,
+        "right": 0.3746881527139294
+      },
+      "25.0": {
+        "left": 0.2187882740010991,
+        "right": 0.26727172834881685
+      },
+      "100.0": {
+        "left": 0.17318540923088221,
+        "right": 0.2289824214658438
+      }
+    },
+    "energy_early_window_original": {
+      "lo_s": 0.07,
+      "hi_s": 0.31,
+      "mean": 0.0068927502270699275,
+      "se": 0.0006561251032097219,
+      "ci_lo": 0.005606745024778872,
+      "ci_hi": 0.008178755429360982
+    },
+    "energy_early_window_rt_matched_lr": {
+      "lo_s": 0.07,
+      "hi_s": 0.31,
+      "mean": 0.007809201359036492,
+      "se": 0.000920894912038555,
+      "ci_lo": 0.006004247331440924,
+      "ci_hi": 0.00961415538663206
+    },
+    "energy_early_window_common_rt": {
+      "lo_s": 0.07,
+      "hi_s": 0.31,
+      "mean": 0.0017815042145749842,
+      "se": 0.003704823409622084,
+      "ci_lo": -0.0054799496682843,
+      "ci_hi": 0.00904295809743427
+    },
+    "condition_regression": {
+      "partial_log2_contrast": 0.007035428643601857,
+      "partial_median_rt": 0.0011547628061745817,
+      "note": "4 conditions, 1 residual df: descriptive only"
+    }
+  },
+  "movement_alignment": {
+    "pre_movement_window_s": [
+      -0.3,
+      -0.05
+    ],
+    "pre_movement_energy_by_contrast": {
+      "6.25": {
+        "pre_movement_mean_energy": 0.0270017731624345,
+        "se": 0.01118116120441671,
+        "ci_lo": 0.005086697201777748,
+        "ci_hi": 0.04891684912309125,
+        "n_trials_rt_matched": 19
+      },
+      "12.5": {
+        "pre_movement_mean_energy": 0.007325905908752854,
+        "se": 0.0040145878557360844,
+        "ci_lo": -0.0005426862884898706,
+        "ci_hi": 0.015194498105995578,
+        "n_trials_rt_matched": 41
+      },
+      "25.0": {
+        "pre_movement_mean_energy": 0.016097652337824304,
+        "se": 0.00277073978976699,
+        "ci_lo": 0.010667002349881004,
+        "ci_hi": 0.021528302325767603,
+        "n_trials_rt_matched": 86
+      },
+      "100.0": {
+        "pre_movement_mean_energy": 0.004894539570765725,
+        "se": 0.0019643886541874673,
+        "ci_lo": 0.0010443378085582895,
+        "ci_hi": 0.008744741332973162,
+        "n_trials_rt_matched": 83
+      }
+    },
+    "pre_movement_energy_slope": {
+      "mean": -0.004309760611102406,
+      "se": 0.0023311878797364007,
+      "ci_lo": -0.00887888885538575,
+      "ci_hi": 0.00025936763318093903
+    },
+    "raw_baseline_separation_noise_floor": 0.13237465918064117,
+    "note": "RT-matched to 150-350 ms so the stimulus lag at a given movement-relative time is comparable across contrasts"
+  },
+  "error_trials": {
+    "n_625_errors": 51,
+    "n_by_stimulus_side": {
+      "left": 10,
+      "right": 41
+    },
+    "block_type_counts": {
+      "right_block": 29,
+      "left_block": 12,
+      "unbiased": 10
+    },
+    "median_rt_625_errors_s": 0.8700136905658837,
+    "early_window": [
+      0.07,
+      0.31
+    ],
+    "axis_all_correct": {
+      "fraction_projection_stimulus_side": 0.5686274509803921,
+      "binomial_p": 0.4010619910279374
+    },
+    "axis_625_correct": {
+      "fraction_projection_stimulus_side": 0.47058823529411764,
+      "binomial_p": 0.7797679305530743
+    },
+    "centroid_equal_n": {
+      "fraction_closer_to_stimulus_mean": 0.4633333333333334,
+      "ci_lo": 0.37254901960784315,
+      "ci_hi": 0.5691176470588236
+    },
+    "note": "positive projection = population state closer to the stimulus side; negative = closer to the (opposite) choice side. 6.25% errors are mostly right-stimulus/left-choice trials and mostly in right-biased blocks, so prior/choice cannot be fully separated here."
+  }
+}

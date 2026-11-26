@@ -1,0 +1,55 @@
+{
+  "analysis": "Aim 0 window validation (prototype session)",
+  "session_id": "4d8c7767-981c-4347-8e5e-5d5fffe38534",
+  "branch": "explore/encoding-dynamics",
+  "git_commit": "8fa3a9ef12603727de88b1d3800587bb95cb668c",
+  "inputs": {
+    "spike_counts_npz": "D:\\Ephys_analysis\\ibl-population-dynamics\\results\\prototype_sessions\\4d8c7767-981c-4347-8e5e-5d5fffe38534\\stimulus_aligned_spike_counts.npz",
+    "spike_times_npz": "D:\\Ephys_analysis\\ibl-population-dynamics\\results\\prototype_sessions\\4d8c7767-981c-4347-8e5e-5d5fffe38534\\selected_unit_spike_times.npz",
+    "valid_trials_csv": "D:\\Ephys_analysis\\ibl-population-dynamics\\results\\prototype_sessions\\4d8c7767-981c-4347-8e5e-5d5fffe38534\\valid_trials_metadata.csv",
+    "v1_reference_timecourse": "D:\\Ephys_analysis\\ibl-population-dynamics\\results\\cross_session_MOs\\session_results\\4d8c7767-981c-4347-8e5e-5d5fffe38534\\onset\\onset_timecourse.csv",
+    "dandi_version": "0.260309.1324"
+  },
+  "constants": {
+    "time_window_s": [
+      -0.5,
+      1.0
+    ],
+    "bin_size_s": 0.02,
+    "baseline_window_s": [
+      -0.35,
+      -0.15
+    ],
+    "soft_normalization_hz": 5.0,
+    "contrasts_percent": [
+      6.25,
+      12.5,
+      25.0,
+      100.0
+    ],
+    "rt_margin_s": 0.1,
+    "legacy_cluster_window_s": [
+      0.07,
+      0.55
+    ],
+    "early_window_s": [
+      0.07,
+      0.31
+    ],
+    "subsample_draws": 250
+  },
+  "random_seed": 20261126,
+  "software": {
+    "python": "3.11.15",
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.0"
+  },
+  "notes": [
+    "Normalization (baseline mean, soft scale) is fitted on all 545 valid trials exactly as in v1.0 and held fixed for every trial-selection variant; only condition means change.",
+    "Premotor bin t keeps trials with RT > t + 100 ms (RT = wheel movement onset - stimulus onset), equivalent to a per-trial window ending at RT - 100 ms.",
+    "Raw RMS has a sampling-noise floor sqrt(1/nL+1/nR); the noise-corrected energy Q = mean_i[d_i^2 - sL_i^2/nL - sR_i^2/nR] is the fair premotor comparison. CIs come from half-sample subsampling (Var(half)~2Var(full)).",
+    "Movement-aligned analysis uses the stimulus-aligned baseline/soft scale and restricts to RT 150-350 ms so contrasts have comparable stimulus lags."
+  ]
+}
