@@ -1,0 +1,50 @@
+{
+  "analysis": "Aim 1 pilot: single-trial encoding + variance decomposition (6 sessions)",
+  "branch": "explore/encoding-dynamics",
+  "git_commit": "d03c3c567bd0627f7bd8d51b123ff9c96ead6a38",
+  "plan_tag": "plan-v0.2",
+  "inputs": {
+    "session_cache": "results/cross_session_MOs/session_results/<session>/extracted/",
+    "dandi_version": "0.260309.1324",
+    "pilot_sessions": [
+      "4d8c7767-981c-4347-8e5e-5d5fffe38534",
+      "d33baf74-263c-4b37-a0d0-b79dcb80a764",
+      "0f77ca5d-73c2-45bd-aa4c-4c5ed275dbde",
+      "d839491f-55d8-4cbe-a298-7839208ba12b",
+      "f3ce3197-d534-4618-bf81-b687555d1883",
+      "dd4da095-4a99-4bf3-9727-f735077dba66"
+    ]
+  },
+  "constants": {
+    "outer_folds": 5,
+    "inner_folds": 3,
+    "alpha_grid": [
+      0.1,
+      1.0,
+      10.0,
+      100.0
+    ],
+    "primary_window_s": [
+      0.07,
+      0.31
+    ],
+    "full_window_s": [
+      0.0,
+      0.56
+    ],
+    "response_basis": "20 ms firing-rate bins, per-unit z-scored inside training folds"
+  },
+  "random_seed": 20261202,
+  "software": {
+    "python": "3.11.15",
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.0"
+  },
+  "notes": [
+    "Pilot boundary: 6 sessions only; no cohort expansion before the gate passes.",
+    "Choice sign is verified per session against rewarded trials (must be >=0.9).",
+    "Prediction is pooled over units; R^2 is computed on held-out trials."
+  ]
+}

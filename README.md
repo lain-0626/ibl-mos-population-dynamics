@@ -270,6 +270,7 @@ jupyter lab notebooks
 | 5b | `05b_single_session_population_dynamics_MOs` | step 4b outputs | `results/figures/Secondary_motor_area_4d8c7767/` |
 | 6 | `06_cross-session_batch_analysis_MOs` | step 2 outputs, DANDI | `results/cross_session_MOs/` |
 | 7 | `07_aim0_window_validation` (explore branch only) | Aim 0 outputs | none (read-only QC notebook) |
+| 8 | `08_aim1_encoding_pilot` (explore branch only) | Aim 1 pilot outputs | none (read-only QC notebook) |
 
 - After step 2 the *3 → 4a → 5a* (VISp) and *4b → 5b* (MOs) branches are independent.
 - Step 6 is independent of the 4/5 branch: it re-extracts every MOs session itself and
@@ -279,6 +280,8 @@ jupyter lab notebooks
 - Step `07` exists only on the `explore/encoding-dynamics` branch. It is a thin reader/QC
   notebook for the Aim 0 deliverables; the actual pipeline is
   `scripts/aim0_prototype.py` + `scripts/aim0_cohort.py` (see below).
+- Step `08` (same branch) is the thin reader for the 6-session Aim 1 encoding pilot; the
+  pipeline is `scripts/aim1_pilot.py` + `src/iblmos/encoding.py`.
 
 ### 4. Final figures
 
@@ -306,7 +309,8 @@ ibl-mos-population-dynamics/
 ├── src/                # Reusable analysis modules (explore branch, e.g. src/iblmos)
 ├── scripts/            # Reproducible standalone analyses (explore branch, Aim 0)
 ├── results/            # Intermediate tables and notebook-generated figures
-│   └── aim0_motion_confound/   # Aim 0 window-validation deliverables (explore branch)
+│   ├── aim0_motion_confound/   # Aim 0 window-validation deliverables (explore branch)
+│   └── aim1_encoding_pilot/    # Aim 1 pilot deliverables (explore branch)
 ├── final_project/
 │   ├── figures/        # Final Figures 1–4
 │   └── scripts/        # Scripts for assembling final figures
@@ -341,6 +345,22 @@ Reproduce with:
 python scripts/aim0_prototype.py
 python scripts/aim0_cohort.py
 ```
+
+### Aim 1 encoding pilot (`plan-v0.2`, 6 sessions)
+
+Frozen pilot on 3 high-unit + 3 low-unit sessions (6 different subjects): trial-wise
+5-fold CV with nested 3-fold ridge-alpha selection, multi-output ridge on 20 ms bins, and
+leave-one-block-out variance decomposition in the movement-safe 0.07–0.31 s window.
+
+- Joint model beats every single block in 6/6 sessions (Wilcoxon one-sided p = 0.0156,
+  the minimum attainable at n = 6); mean joint CV R² = 0.041 vs stimulus-only 0.022.
+- Movement block (RT-only proxy; wheel speed is not in the cached trial tables) carries the
+  largest unique share (6/6 sessions) — this must be completed with wheel kinematics before
+  interpreting the decomposition. Prior/history blocks are near zero at this stage.
+- Error-trial sufficiency: 4/6 sessions have ≥20 low-contrast errors; 226 pooled → poolable.
+
+Results: [`results/aim1_encoding_pilot/`](results/aim1_encoding_pilot/);
+reproduce with `python scripts/aim1_pilot.py`.
 
 ## Data availability
 

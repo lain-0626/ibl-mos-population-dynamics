@@ -1,0 +1,8 @@
+comparison,n_sessions_joint_higher,n_sessions,wilcoxon_one_sided_p,n_sessions_ge20_low_contrast_errors,total_625_contrast_errors,poolable
+joint_vs_stimulus,6.0,6,0.015625,,,
+joint_vs_choice,6.0,6,0.015625,,,
+joint_vs_movement,6.0,6,0.015625,,,
+joint_vs_prior,6.0,6,0.015625,,,
+joint_vs_history,6.0,6,0.015625,,,
+joint_vs_best_single_block,6.0,6,0.015625,,,
+error_trial_sufficiency,,6,,4.0,226.0,True

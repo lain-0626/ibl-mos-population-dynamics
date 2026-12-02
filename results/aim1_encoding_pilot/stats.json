@@ -1,0 +1,197 @@
+{
+  "n_sessions": 6,
+  "n_high_unit": 3,
+  "n_low_unit": 3,
+  "primary_window_s": [
+    0.07,
+    0.31
+  ],
+  "full_window_s": [
+    0.0,
+    0.56
+  ],
+  "cv": {
+    "outer_folds": 5,
+    "inner_folds": 3,
+    "alpha_grid": [
+      0.1,
+      1.0,
+      10.0,
+      100.0
+    ]
+  },
+  "models": [
+    "M0",
+    "stimulus",
+    "choice",
+    "movement",
+    "prior",
+    "history",
+    "joint"
+  ],
+  "blocks": [
+    "stimulus",
+    "choice",
+    "movement",
+    "prior",
+    "history"
+  ],
+  "window_r2": {
+    "M0": {
+      "mean": -0.005022721168606589,
+      "sem": 0.0006052372534919046
+    },
+    "stimulus": {
+      "mean": 0.02154226050443031,
+      "sem": 0.005319560522129721
+    },
+    "choice": {
+      "mean": 0.015318362158042909,
+      "sem": 0.006221852825551415
+    },
+    "movement": {
+      "mean": 0.01960897652609501,
+      "sem": 0.010145244852131027
+    },
+    "prior": {
+      "mean": 0.0031936952284993022,
+      "sem": 0.003280194934299497
+    },
+    "history": {
+      "mean": -0.0018577372111345922,
+      "sem": 0.002116343122487236
+    },
+    "joint": {
+      "mean": 0.041180522156947924,
+      "sem": 0.010519199058955613
+    }
+  },
+  "variance_decomposition": {
+    "stimulus": {
+      "mean": 0.004456958567864869,
+      "sem": 0.001885713091090592,
+      "n_positive": 5
+    },
+    "choice": {
+      "mean": 0.0058676042740667305,
+      "sem": 0.0024860448510455116,
+      "n_positive": 5
+    },
+    "movement": {
+      "mean": 0.013313686679186178,
+      "sem": 0.005672097458402288,
+      "n_positive": 6
+    },
+    "prior": {
+      "mean": 0.00042504168781027675,
+      "sem": 0.0001984775355743646,
+      "n_positive": 5
+    },
+    "history": {
+      "mean": -0.0011936580909718152,
+      "sem": 0.000552277237810253,
+      "n_positive": 1
+    }
+  },
+  "sessions": [
+    {
+      "session": "4d8c7767-981c-4347-8e5e-5d5fffe38534",
+      "subject": "SWC-038",
+      "unit_class": "high",
+      "n_units": 135,
+      "n_trials": 545,
+      "n_625_contrast_errors": 51,
+      "n_0pct_trials": 67,
+      "choice_mapping_agreement": 1.0
+    },
+    {
+      "session": "d33baf74-263c-4b37-a0d0-b79dcb80a764",
+      "subject": "ZM-2240",
+      "unit_class": "high",
+      "n_units": 72,
+      "n_trials": 332,
+      "n_625_contrast_errors": 27,
+      "n_0pct_trials": 32,
+      "choice_mapping_agreement": 1.0
+    },
+    {
+      "session": "0f77ca5d-73c2-45bd-aa4c-4c5ed275dbde",
+      "subject": "NR-0027",
+      "unit_class": "high",
+      "n_units": 69,
+      "n_trials": 618,
+      "n_625_contrast_errors": 55,
+      "n_0pct_trials": 65,
+      "choice_mapping_agreement": 1.0
+    },
+    {
+      "session": "d839491f-55d8-4cbe-a298-7839208ba12b",
+      "subject": "CSHL049",
+      "unit_class": "low",
+      "n_units": 31,
+      "n_trials": 330,
+      "n_625_contrast_errors": 17,
+      "n_0pct_trials": 31,
+      "choice_mapping_agreement": 1.0
+    },
+    {
+      "session": "f3ce3197-d534-4618-bf81-b687555d1883",
+      "subject": "SWC-043",
+      "unit_class": "low",
+      "n_units": 26,
+      "n_trials": 699,
+      "n_625_contrast_errors": 61,
+      "n_0pct_trials": 84,
+      "choice_mapping_agreement": 1.0
+    },
+    {
+      "session": "dd4da095-4a99-4bf3-9727-f735077dba66",
+      "subject": "ZM-1897",
+      "unit_class": "low",
+      "n_units": 20,
+      "n_trials": 333,
+      "n_625_contrast_errors": 15,
+      "n_0pct_trials": 32,
+      "choice_mapping_agreement": 1.0
+    }
+  ],
+  "gate": {
+    "joint_vs_stimulus": {
+      "n_sessions_joint_higher": 6,
+      "n_sessions": 6,
+      "wilcoxon_one_sided_p": 0.015625
+    },
+    "joint_vs_choice": {
+      "n_sessions_joint_higher": 6,
+      "n_sessions": 6,
+      "wilcoxon_one_sided_p": 0.015625
+    },
+    "joint_vs_movement": {
+      "n_sessions_joint_higher": 6,
+      "n_sessions": 6,
+      "wilcoxon_one_sided_p": 0.015625
+    },
+    "joint_vs_prior": {
+      "n_sessions_joint_higher": 6,
+      "n_sessions": 6,
+      "wilcoxon_one_sided_p": 0.015625
+    },
+    "joint_vs_history": {
+      "n_sessions_joint_higher": 6,
+      "n_sessions": 6,
+      "wilcoxon_one_sided_p": 0.015625
+    },
+    "joint_vs_best_single_block": {
+      "n_sessions_joint_higher": 6,
+      "n_sessions": 6,
+      "wilcoxon_one_sided_p": 0.015625
+    },
+    "error_trial_sufficiency": {
+      "n_sessions_ge20_low_contrast_errors": 4,
+      "n_sessions": 6,
+      "total_625_contrast_errors": 226,
+      "poolable": true
+    }
+  },
+  "go_no_go_note": "Pilot gate (plan-v0.2 Aim 1): joint model must beat stimulus-only and choice-only in most sessions, and low-contrast error counts must be sufficient (>=20/session or poolable)."
+}

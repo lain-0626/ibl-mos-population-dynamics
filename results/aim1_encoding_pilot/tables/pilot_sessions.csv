@@ -1,0 +1,7 @@
+session,subject,unit_class,n_units,n_trials,n_625_contrast_errors,n_0pct_trials,choice_mapping_agreement
+4d8c7767-981c-4347-8e5e-5d5fffe38534,SWC-038,high,135,545,51,67,1.0
+d33baf74-263c-4b37-a0d0-b79dcb80a764,ZM-2240,high,72,332,27,32,1.0
+0f77ca5d-73c2-45bd-aa4c-4c5ed275dbde,NR-0027,high,69,618,55,65,1.0
+d839491f-55d8-4cbe-a298-7839208ba12b,CSHL049,low,31,330,17,31,1.0
+f3ce3197-d534-4618-bf81-b687555d1883,SWC-043,low,26,699,61,84,1.0
+dd4da095-4a99-4bf3-9727-f735077dba66,ZM-1897,low,20,333,15,32,1.0

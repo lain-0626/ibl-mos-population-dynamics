@@ -143,7 +143,7 @@ jupyter lab notebooks
 |---|---|---|---|
 | **P0-a** | Branch isolation + this AGENTS.md | protective | done when `main` untouched and rules committed |
 | **P0-b** | **Aim 0 — window validation** | critical path | done 2026-11-27: verdict B (qualified), see `results/aim0_motion_confound/memo.md` |
-| P1 | Aim 1 encoding pilot on 6 sessions (mixed high/low unit counts) | exploratory | variance decomposition + per-session error-trial counts |
+| P1 | Aim 1 encoding pilot on 6 sessions (mixed high/low unit counts) | exploratory | pilot done 2026-12-02: joint model beats every single block 6/6 sessions; movement block is RT-only and must be completed with wheel kinematics before cohort expansion |
 | P2 | Aim 2/3 geometry & dynamics on the 10 sessions with ≥50 units | deepening | axis stability, model identifiability |
 | P3 | Aim 4/5, literature, knowledge base | extension | only after P0/P1 pass |
 
@@ -186,5 +186,11 @@ low unit counts. For every session, first record: unit count, 6.25%-contrast err
 - `2026-12-02`: **`plan-v0.2` frozen** (see `docs/research-plan.md` §4.1). Primary
   confirmatory tests: H1 (axis/gain), H3 (null-space), H4 (readout); H2/H5 exploratory.
   Primary window = movement-safe ≤310 ms; movement-safe metric = noise-corrected energy.
-  Aim 1 pilot (6 sessions, mixed unit counts) starting. No encoding model has been
-  fitted yet.
+- `2026-12-02`: **Aim 1 pilot module complete** (6 sessions: 135/72/69 units high,
+  31/26/20 low; 6 subjects) — `results/aim1_encoding_pilot/`. Trial-wise 5-fold CV with
+  nested ridge-alpha selection; joint model beats stimulus-only, choice-only and every
+  single block in 6/6 sessions (Wilcoxon p=0.0156); mean joint CV R² = 0.041 in the
+  movement-safe window. Caveat: the movement block is an RT-only proxy — wheel kinematics
+  are not in the cached trial tables, so this block must be completed before cohort
+  expansion or interpretation of the decomposition. Pilot boundary respected (no cohort
+  expansion yet).
