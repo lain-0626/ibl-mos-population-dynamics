@@ -66,8 +66,9 @@ class ProvenanceContract(unittest.TestCase):
             "e349a2e7-50a3-47ca-bc45-20d1899854ec",
         )
         self.assertEqual(
-            config.PROTOTYPE_DIR, config.REPO_ROOT / "results" / "prototype_sessions"
-            / config.PROTOTYPE_SESSION_ID
+            config.PROTOTYPE_DIR,
+            config.REPO_ROOT / "data" / "derived" / "prototype_sessions"
+            / config.PROTOTYPE_SESSION_ID,
         )
 
     def test_every_path_stays_inside_the_repository(self) -> None:
@@ -100,6 +101,33 @@ class FigureStyleContract(unittest.TestCase):
     def test_side_colors(self) -> None:
         self.assertEqual(config.COLOR_LEFT, "#2166ac")
         self.assertEqual(config.COLOR_RIGHT, "#b2182b")
+
+
+class DerivedDataLayout(unittest.TestCase):
+    """The tracked inputs must exist where config.py says they do (P2b layout)."""
+
+    def test_prototype_sessions_are_present(self) -> None:
+        self.assertTrue(config.PROTOTYPE_DIR.is_dir(), config.PROTOTYPE_DIR)
+        for name in (
+            "selected_units.csv",
+            "all_trials_metadata.csv",
+            "valid_trials_metadata.csv",
+            "selected_unit_spike_times.npz",
+            "stimulus_aligned_spike_counts.npz",
+        ):
+            with self.subTest(file=name):
+                self.assertTrue((config.PROTOTYPE_DIR / name).is_file())
+
+    def test_inventory_and_tables_are_present(self) -> None:
+        self.assertTrue(config.ELIGIBLE_SESSIONS_CSV.is_file(), config.ELIGIBLE_SESSIONS_CSV)
+        self.assertTrue(config.CROSS_TABLES_DIR.is_dir(), config.CROSS_TABLES_DIR)
+        self.assertTrue(
+            (config.CROSS_TABLES_DIR / "cross_session_summary.csv").is_file()
+        )
+
+    def test_session_inventory_lives_under_derived(self) -> None:
+        inventory = config.REPO_ROOT / "data" / "derived" / "session_inventory.csv"
+        self.assertTrue(inventory.is_file(), inventory)
 
 
 if __name__ == "__main__":

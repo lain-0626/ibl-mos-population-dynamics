@@ -5,17 +5,19 @@
 #
 # When tracked inputs move, update the values here (and only here) -- the
 # modules and scripts read them through config.py.
+#
+# Layout: results/ holds only final figures and summary tables; derived inputs
+# that the pipeline reads back (extracted sessions, inventories, candidate
+# lists) live under data/derived/ and are tracked on purpose so a fresh clone
+# can run the single-session notebooks without re-extracting from DANDI.
 
 dandiset:
   id: "000409"
   version: "0.260309.1324"
 
 paths:
-  # Tracked derived inputs for the single-session analyses.
-  # NOTE: these still live under results/ as of the P1 scaffolding commit; the
-  # P2 repository-layout commit moves them to data/derived/ and updates this file.
-  prototype_sessions_dir: results/prototype_sessions
-  cached_sessions_dir: results/cross_session_MOs/session_results
+  prototype_sessions_dir: data/derived/prototype_sessions
+  cached_sessions_dir: data/derived/cross_session_MOs/session_results
   cross_tables_dir: results/cross_session_MOs/tables
   eligible_sessions_csv: eligible_mos_sessions.csv
   analysis_dir: results/aim0_motion_confound

@@ -22,7 +22,9 @@ Obsidian vault and `docs/research-plan.md` is the canonical, citable version.
 ## 2. Hard rules
 
 - `data/`, `*.nwb`, and `cache/` are **read-only**. Never modify or delete raw NWB
-  files. All derived data must be written to a new file under `results/`.
+  files. Derived intermediates that the pipeline reads back go to `data/derived/`
+  (tracked inputs) or stay in local caches (git-ignored); `results/` holds only final
+  figures and summary tables. New analyses write to a new directory under `results/`.
 - Never commit secrets, API keys, `.credentials.yaml`, or tokens. Never paste them into
   notebooks, Markdown, or chat.
 - **Do not commit to `main`.** Work on `explore/...`, `analysis/...`, or `paper/...`;
@@ -52,17 +54,19 @@ ibl-population-dynamics/
 ├── src/ibl_mos/           # reusable modules (config, data, metrics, encoding, plotting)
 ├── scripts/               # reproducible analyses (aim0_*, aim1_*) + figure assembly (make_figure*)
 ├── tests/                 # unittest suite pinning the v1.0 numeric contract
-├── results/               # tracked outputs: figures/ and summary tables; heavy intermediates gitignored
-├── cache/remfile/         # DANDI read cache (gitignored)
-└── data/                  # local raw data (gitignored, currently empty)
+├── results/               # final figures and summary tables only
+├── data/                  # derived/ = tracked pipeline inputs; raw/ = local, gitignored
+└── cache/remfile/         # DANDI read cache (gitignored)
 ```
 
-- `results/prototype_sessions/<session-id>/` holds the two extracted prototype sessions
-  (`4d8c7767…` MOs with 135 units; `e349a2e7…` VISp). These CSVs/NPZs are the input for
-  all single-session work.
-- `results/cross_session_MOs/session_results/<session-id>/` is a gitignored local cache
-  of all 22 eligible MOs sessions (extracted trials + spike times). Prefer reusing it
-  over re-downloading; never edit it.
+- `data/derived/prototype_sessions/<session-id>/` holds the two extracted prototype
+  sessions (`4d8c7767…` MOs with 135 units; `e349a2e7…` VISp). These CSVs/NPZs are the
+  input for all single-session work; they are tracked so a fresh clone can run `05a`/`05b`.
+- `data/derived/cross_session_MOs/session_results/<session-id>/` is a gitignored local
+  cache of all 22 eligible MOs sessions (extracted trials + spike times). Prefer reusing
+  it over re-downloading; never edit it.
+- `data/derived/` also holds `session_inventory.csv`, `global_inventory/` and
+  `candidate_sessions/` (see its `README.md` for who writes/reads each file).
 - `results/cross_session_MOs/tables/` holds the cross-session summary tables. Treat
   them as the v1.0 reference values when reproducing.
 
@@ -203,3 +207,10 @@ low unit counts. For every session, first record: unit count, 6.25%-contrast err
   added that pin every v1.0 number. **P2a**: final figures moved to
   `results/figures/figure{1..4}/`, figure-assembly scripts moved to `scripts/`, and
   their absolute paths replaced by repo-relative ones. No analysis numbers changed.
+- `2026-12-02`: **P2b**: pipeline inputs moved from `results/` to `data/derived/`
+  (`session_inventory.csv`, `global_inventory/`, `candidate_sessions/`,
+  `prototype_sessions/`); the 172 MB per-session extraction cache moved to
+  `data/derived/cross_session_MOs/session_results/` and stays git-ignored. The eight
+  pipeline notebooks were edited **only** in their I/O path constants (the absolute
+  roots in `04b`/`06` became `Path.cwd().parent`); no analysis logic, parameter or cell
+  output changed. `configs/pipeline.yaml` and this contract were updated accordingly.

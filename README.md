@@ -261,12 +261,12 @@ jupyter lab notebooks
 
 | Step | Notebook | Reads | Writes |
 | --- | --- | --- | --- |
-| 1 | `01_session_inventory` | DANDI | `results/session_inventory.csv` |
-| 2 | `02_global_session_region_inventory` | `results/session_inventory.csv`, DANDI | `results/global_inventory/` (4 CSV files) |
-| 3 | `03_select_candidate_sessions` | step 2 outputs | `results/candidate_sessions/` (3 CSV files) |
-| 4a | `04a_extract_prototype_session` (VISp) | `VISp_eligible_sessions.csv`, DANDI | `results/prototype_sessions/e349a2e7-981c-4347-8e5e-5d5fffe38534/` (5 files) |
+| 1 | `01_session_inventory` | DANDI | `data/derived/session_inventory.csv` |
+| 2 | `02_global_session_region_inventory` | `data/derived/session_inventory.csv`, DANDI | `data/derived/global_inventory/` (4 CSV files) |
+| 3 | `03_select_candidate_sessions` | step 2 outputs | `data/derived/candidate_sessions/` (3 CSV files) |
+| 4a | `04a_extract_prototype_session` (VISp) | `VISp_eligible_sessions.csv`, DANDI | `data/derived/prototype_sessions/e349a2e7-981c-4347-8e5e-5d5fffe38534/` (5 files) |
 | 5a | `05a_single_session_population_dynamics_VISp` | step 4a outputs | `results/figures/Primary_visual_area_e349a2e7/` |
-| 4b | `04b_extract_prototype_session` (MOs) | step 2 outputs, DANDI | `results/prototype_sessions/4d8c7767-981c-4347-8e5e-5d5fffe38534/` (5 files) |
+| 4b | `04b_extract_prototype_session` (MOs) | step 2 outputs, DANDI | `data/derived/prototype_sessions/4d8c7767-981c-4347-8e5e-5d5fffe38534/` (5 files) |
 | 5b | `05b_single_session_population_dynamics_MOs` | step 4b outputs | `results/figures/Secondary_motor_area_4d8c7767/` |
 | 6 | `06_cross-session_batch_analysis_MOs` | step 2 outputs, DANDI | `results/cross_session_MOs/` |
 | 7 | `07_aim0_window_validation` (explore branch only) | Aim 0 outputs | none (read-only QC notebook) |
@@ -274,7 +274,7 @@ jupyter lab notebooks
 
 - After step 2 the *3 → 4a → 5a* (VISp) and *4b → 5b* (MOs) branches are independent.
 - Step 6 is independent of the 4/5 branch: it re-extracts every MOs session itself and
-  caches per-session intermediates under `results/cross_session_MOs/session_results/`
+  caches per-session intermediates under `data/derived/cross_session_MOs/session_results/`
   (git-ignored).
 - Steps `03`, `05a` and `05b` do not read from DANDI; they only need local files.
 - Step `07` exists only on the `explore/encoding-dynamics` branch. It is a thin reader/QC
@@ -314,16 +314,21 @@ ibl-mos-population-dynamics/
 ├── src/ibl_mos/        # reusable modules (config, data, metrics, encoding, plotting)
 ├── scripts/            # reproducible analyses and final-figure assembly
 ├── tests/              # unittest suite pinning the v1.0 numeric contract
-├── results/            # tracked outputs: figures and summary tables
+├── results/            # tracked outputs: final figures and summary tables only
 │   ├── figures/                              # final Figures 1–4 and single-session figures
 │   ├── cross_session_MOs/                     # cross-session summary tables
 │   ├── aim0_motion_confound/                  # Aim 0 deliverables
 │   └── aim1_encoding_pilot/                   # Aim 1 pilot deliverables
+├── data/               # derived/ = tracked pipeline inputs; raw/ = local only (git-ignored)
 ├── cache/              # DANDI read cache (git-ignored, created at run time)
-└── data/               # local raw data (git-ignored, currently empty)
+└── LICENSE
 ```
 
 `cache/` (the local DANDI read cache) is created at run time and is git-ignored.
+`data/derived/` is tracked on purpose (see [`data/derived/README.md`](data/derived/README.md)):
+it holds the extracted sessions, inventories and candidate lists that the pipeline notebooks
+read back, so a fresh clone can run the single-session analyses without re-extracting from
+DANDI. `data/raw/` and `data/derived/cross_session_MOs/session_results/` are local only.
 The `configs/`, `src/`, `scripts/`, `tests/` and `docs/` trees belong to the research
 branch; `main` (tag `v1.0`) keeps the original notebook-only pipeline.
 
