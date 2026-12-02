@@ -214,3 +214,13 @@ low unit counts. For every session, first record: unit count, 6.25%-contrast err
   pipeline notebooks were edited **only** in their I/O path constants (the absolute
   roots in `04b`/`06` became `Path.cwd().parent`); no analysis logic, parameter or cell
   output changed. `configs/pipeline.yaml` and this contract were updated accordingly.
+- `2026-12-02`: **P2b verification** — the pipeline was re-executed in a detached
+  worktree at the refactor HEAD, without touching the main checkout. `03` produced three
+  byte-identical CSVs; `05a` and `05b` produced byte-identical PNGs for every
+  quantitative panel (raster, PSTH, RMS separation, excursion, separation timecourse);
+  the two PCA panels of `05b` were 99.94–99.96 % pixel-identical with max channel diff
+  2/255 (rasterisation jitter, not a data change); PDFs differ only in creation-date
+  metadata. `05a` initially failed with `NameError: name 're' is not defined` — a
+  pre-existing missing import, fixed in `660b9fe` (one added import line). `01`, `02`,
+  `04a`, `04b` and `06` were not executed (they stream from DANDI); their path
+  constants were verified statically.
