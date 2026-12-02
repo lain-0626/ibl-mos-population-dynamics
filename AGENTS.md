@@ -233,3 +233,9 @@ low unit counts. For every session, first record: unit count, 6.25%-contrast err
   re-derive the published valid-trial set (545 trials) and the published magnitude
   statistics exactly (excursion chi2 = 46.2, W = 0.8556; separation chi2 = 38.4667,
   W = 0.7123). No notebook or result file changed.
+- `2026-12-02`: **layout refactor merged into `explore/encoding-dynamics`** via PR #2
+  (merge commit `8ab362c`). `main` (`6374138`) and tag `v1.0` (`2ecd3aa`) are untouched.
+  `refactor/repo-layout` is fully merged and redundant. Post-merge check: 44 tests pass,
+  `src/ibl_mos/` (8 modules), `configs/`, `tests/`, `data/derived/`,
+  `results/figures/figure{1..4}/` and `scripts/make_figure*` are in place, and
+  `final_project/` is gone.
