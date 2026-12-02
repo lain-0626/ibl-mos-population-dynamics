@@ -51,7 +51,7 @@ ibl-population-dynamics/
 ├── docs/research-plan.md  # current plan (v0.2 draft → tag plan-v0.2)
 ├── notebooks/             # pipeline, run from this directory (Path.cwd().parent = repo root)
 │   └── archive/           # early exploration, not part of the pipeline
-├── src/ibl_mos/           # reusable modules (config, data, metrics, encoding, plotting)
+├── src/ibl_mos/           # reusable modules: preprocessing, dynamics, stats, encoding, config, data, metrics, plotting
 ├── scripts/               # reproducible analyses (aim0_*, aim1_*) + figure assembly (make_figure*)
 ├── tests/                 # unittest suite pinning the v1.0 numeric contract
 ├── results/               # final figures and summary tables only
@@ -224,3 +224,12 @@ low unit counts. For every session, first record: unit count, 6.25%-contrast err
   pre-existing missing import, fixed in `660b9fe` (one added import line). `01`, `02`,
   `04a`, `04b` and `06` were not executed (they stream from DANDI); their path
   constants were verified statically.
+- `2026-12-02`: **P3**: added `src/ibl_mos/preprocessing.py` (unit/trial QC, reaction
+  time), `dynamics.py` (RMS distance, the v1.0 excursion formula, SVD-based PCA, and
+  re-exported separation/slope primitives) and `stats.py` (Friedman + Kendall's W,
+  subject x condition matrices, log2-contrast slopes, slope summary, percentile
+  bootstrap CI). `configs/analysis.yaml` gained `rt_min_s`/`rt_max_s`, exposed as
+  `RT_MIN_S`/`RT_MAX_S`. The test suite grew from 18 to 44 tests; new regression tests
+  re-derive the published valid-trial set (545 trials) and the published magnitude
+  statistics exactly (excursion chi2 = 46.2, W = 0.8556; separation chi2 = 38.4667,
+  W = 0.7123). No notebook or result file changed.

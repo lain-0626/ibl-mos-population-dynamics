@@ -32,6 +32,8 @@ class TimeAxisContract(unittest.TestCase):
 
 class Aim0Contract(unittest.TestCase):
     def test_trial_filters(self) -> None:
+        self.assertEqual(config.RT_MIN_S, 0.08)
+        self.assertEqual(config.RT_MAX_S, 2.0)
         self.assertEqual(config.RT_MARGIN_S, 0.100)
         self.assertEqual(config.MIN_TRIALS_PER_SIDE, 3)
         self.assertEqual(config.RELIABLE_MIN_TRIALS_PER_SIDE, 10)

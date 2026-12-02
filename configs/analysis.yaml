@@ -32,6 +32,10 @@ windows:
   onset_window_s: [0.0, 0.8]
 
 trial_filters:
+  # Valid-trial definition (v1.0): required event times present and reaction
+  # time inside this inclusive window, RT = wheel_movement_onset - stimulus_onset.
+  rt_min_s: 0.08
+  rt_max_s: 2.0
   # Premotor safety margin: keep trials whose movement starts at least this
   # long after the time bin of interest.
   rt_margin_s: 0.100

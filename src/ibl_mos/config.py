@@ -81,6 +81,9 @@ CONTRASTS = [float(value) for value in ANALYSIS["contrasts_hz"]]
 SIDES = [str(side) for side in ANALYSIS["sides"]]
 
 # ---------------------------------------------------------------- trial filtering
+# Valid-trial definition (v1.0): required events present and RT inside this window.
+RT_MIN_S = float(ANALYSIS["trial_filters"]["rt_min_s"])
+RT_MAX_S = float(ANALYSIS["trial_filters"]["rt_max_s"])
 RT_MARGIN_S = float(ANALYSIS["trial_filters"]["rt_margin_s"])
 MIN_TRIALS_PER_SIDE = int(ANALYSIS["trial_filters"]["min_trials_per_side"])
 RELIABLE_MIN_TRIALS_PER_SIDE = int(

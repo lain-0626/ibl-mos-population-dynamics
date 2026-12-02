@@ -311,7 +311,7 @@ ibl-mos-population-dynamics/
 ├── docs/               # research plan and decision records
 ├── notebooks/          # pipeline notebooks (01–08)
 │   └── archive/        # early exploration, not part of the pipeline
-├── src/ibl_mos/        # reusable modules (config, data, metrics, encoding, plotting)
+├── src/ibl_mos/        # reusable modules (preprocessing, dynamics, stats, encoding, config, data, metrics, plotting)
 ├── scripts/            # reproducible analyses and final-figure assembly
 ├── tests/              # unittest suite pinning the v1.0 numeric contract
 ├── results/            # tracked outputs: final figures and summary tables only
