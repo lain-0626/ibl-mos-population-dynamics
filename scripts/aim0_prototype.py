@@ -41,7 +41,7 @@ from scipy import stats
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
-from iblmos import config, data, metrics, plotting  # noqa: E402
+from ibl_mos import config, data, metrics, plotting  # noqa: E402
 
 import matplotlib.pyplot as plt  # noqa: E402
 

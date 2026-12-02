@@ -1,0 +1,63 @@
+# Analysis constants for the IBL MOs population-dynamics / encoding project.
+#
+# These are the v1.0 pipeline values, taken from
+# notebooks/06_cross-session_batch_analysis_MOs.ipynb (cells 16/60E) and
+# README.md, so that reproductions stay exact. tests/test_config_contract.py
+# pins every number below; changing a value here is a scientific decision, not
+# a refactor.
+
+time:
+  start_s: -0.5
+  end_s: 1.0
+  bin_size_s: 0.020
+  smooth_sigma_s: 0.040
+
+baseline:
+  start_s: -0.35
+  end_s: -0.15
+
+normalization:
+  # Soft per-unit normalization scale used by the v1.0 magnitude analyses.
+  soft_hz: 5.0
+
+contrasts_hz: [6.25, 12.5, 25.0, 100.0]
+sides: [left, right]
+
+windows:
+  # Movement-safe window used by Aim 0 / plan-v0.2 for confirmatory timing.
+  movement_safe_window_s: [0.07, 0.31]
+  # v1.0 time-resolved cluster, bin-center version.
+  legacy_cluster_s: [0.07, 0.55]
+  # Session-level separation-onset detection window.
+  onset_window_s: [0.0, 0.8]
+
+trial_filters:
+  # Premotor safety margin: keep trials whose movement starts at least this
+  # long after the time bin of interest.
+  rt_margin_s: 0.100
+  # Minimum trials per contrast x side to compute a separation value.
+  min_trials_per_side: 3
+  # Minimum trials per contrast x side for a separation estimate to be treated
+  # as reliable (raw RMS is inflated by sampling noise below this).
+  reliable_min_trials_per_side: 10
+
+statistics:
+  bootstrap_n: 500
+  random_seed: 20261126
+  cluster_n_permutations: 5000
+  cluster_forming_alpha: 0.05
+  cluster_alpha: 0.05
+  cluster_random_seed: 20260812
+
+figures:
+  dpi: 300
+  palette:
+    6.25: "#9ecae1"
+    12.5: "#4292c6"
+    25.0: "#e67e22"
+    100.0: "#c0392b"
+  colors:
+    left: "#2166ac"
+    right: "#b2182b"
+    original: "#34495e"
+    premotor: "#1e8449"

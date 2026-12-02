@@ -17,7 +17,7 @@ from dataclasses import dataclass
 import numpy as np
 import pandas as pd
 
-from iblmos import config
+from ibl_mos import config
 
 
 @dataclass

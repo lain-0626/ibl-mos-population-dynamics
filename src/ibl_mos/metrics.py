@@ -12,7 +12,7 @@ from typing import Iterable
 import numpy as np
 from scipy.stats import t as student_t
 
-from iblmos import config
+from ibl_mos import config
 
 
 # --------------------------------------------------------------------------- normalization

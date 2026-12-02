@@ -1,25 +1,52 @@
-# Raw extracellular recordings downloaded from DANDI (not redistributed)
-data/
+# ================================================================ data
+# Raw NWB recordings are streamed from DANDI and are never committed.
 *.nwb
+data/raw/
 
-# Large local cache
+# Everything under data/ is local scratch, except the tracked derived inputs
+# that make the single-session notebooks runnable without re-extracting from
+# DANDI (see data/derived/README.md).
+data/*
+!data/derived/
+!data/derived/**
+
+# Heavy per-session cache stays local even inside data/derived/.
+data/derived/cross_session_MOs/session_results/
+
+# Same cache at its current location (results/ until the P2 layout commit).
+results/cross_session_MOs/session_results/
+
+# DANDI read cache
 cache/
 
-# Python cache
+# ================================================================ derived artifacts
+# Intermediate caches and drafts: regenerable, never committed.
+*.pkl
+*.pickle
+*.h5
+*.hdf5
+*.npy
+*.joblib
+*.mat
+
+# ================================================================ python
 __pycache__/
-*.pyc
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
 
-# Jupyter temporary files
+# ================================================================ jupyter
 .ipynb_checkpoints/
-
-# PyCharm settings
-.idea/
-
-# Windows system files
-Thumbs.db
-
-# Temporary notebook files
 .virtual_documents/
 
-# Large intermediate per-session checkpoints
-results/cross_session_MOs/session_results/
+# ================================================================ os / editors
+.idea/
+.vscode/
+Thumbs.db
+desktop.ini
+.DS_Store
+*~
+*.swp

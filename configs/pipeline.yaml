@@ -1,0 +1,25 @@
+# Dataset identity, repository paths and cohort files.
+#
+# Paths are relative to the repository root and contain no machine-specific
+# absolute paths. They are resolved by src/ibl_mos/config.py.
+#
+# When tracked inputs move, update the values here (and only here) -- the
+# modules and scripts read them through config.py.
+
+dandiset:
+  id: "000409"
+  version: "0.260309.1324"
+
+paths:
+  # Tracked derived inputs for the single-session analyses.
+  # NOTE: these still live under results/ as of the P1 scaffolding commit; the
+  # P2 repository-layout commit moves them to data/derived/ and updates this file.
+  prototype_sessions_dir: results/prototype_sessions
+  cached_sessions_dir: results/cross_session_MOs/session_results
+  cross_tables_dir: results/cross_session_MOs/tables
+  eligible_sessions_csv: eligible_mos_sessions.csv
+  analysis_dir: results/aim0_motion_confound
+
+sessions:
+  prototype_mos: 4d8c7767-981c-4347-8e5e-5d5fffe38534
+  prototype_visp: e349a2e7-50a3-47ca-bc45-20d1899854ec
