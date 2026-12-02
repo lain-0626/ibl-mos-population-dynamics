@@ -15,9 +15,9 @@ contrast-slope cluster roughly 80–560 ms after stimulus onset).
 The `explore/encoding-dynamics` branch asks a different, stronger question: how task
 variables (evidence, prior, choice, movement) are encoded in single-trial population
 trajectories, their geometry, and their dynamics — and how a downstream readout could
-consume that information. The current plan is `docs/research-plan.md` (draft until
-tagged `plan-v0.2`). The long-form background report lives in the project's Obsidian
-vault; `docs/research-plan.md` is the canonical, citable version.
+consume that information. The current plan is `docs/research-plan.md`, **frozen as
+`plan-v0.2` (2026-12-02)**; the long-form background report lives in the project's
+Obsidian vault and `docs/research-plan.md` is the canonical, citable version.
 
 ## 2. Hard rules
 
@@ -142,7 +142,7 @@ jupyter lab notebooks
 | Priority | Task | Type | Gate |
 |---|---|---|---|
 | **P0-a** | Branch isolation + this AGENTS.md | protective | done when `main` untouched and rules committed |
-| **P0-b** | **Aim 0 — window validation** | critical path | does the 80–560 ms contrast effect survive a movement-safe window? |
+| **P0-b** | **Aim 0 — window validation** | critical path | done 2026-11-27: verdict B (qualified), see `results/aim0_motion_confound/memo.md` |
 | P1 | Aim 1 encoding pilot on 6 sessions (mixed high/low unit counts) | exploratory | variance decomposition + per-session error-trial counts |
 | P2 | Aim 2/3 geometry & dynamics on the 10 sessions with ≥50 units | deepening | axis stability, model identifiability |
 | P3 | Aim 4/5, literature, knowledge base | extension | only after P0/P1 pass |
@@ -183,5 +183,8 @@ low unit counts. For every session, first record: unit count, 6.25%-contrast err
   QC). v1.0 reproduced to machine precision; raw-RMS premotor recompute is invalid due to
   sampling-noise-floor inflation; noise-corrected energy effect survives RT matching but
   the continuous 80–560 ms premotor window is not testable (coverage collapses >0.1 s).
-  Pending: review of the proposed H2/H3 rewrite and `plan-v0.2` freeze; then Aim 1 pilot
-  on 6 sessions. No encoding model has been fitted yet.
+- `2026-12-02`: **`plan-v0.2` frozen** (see `docs/research-plan.md` §4.1). Primary
+  confirmatory tests: H1 (axis/gain), H3 (null-space), H4 (readout); H2/H5 exploratory.
+  Primary window = movement-safe ≤310 ms; movement-safe metric = noise-corrected energy.
+  Aim 1 pilot (6 sessions, mixed unit counts) starting. No encoding model has been
+  fitted yet.

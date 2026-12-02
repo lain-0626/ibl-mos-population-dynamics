@@ -1,9 +1,10 @@
-# Research plan v0.2 (DRAFT — not frozen)
+# Research plan v0.2 (FROZEN — `plan-v0.2`, 2026-12-02)
 
-Status: **draft**. Frozen only after Aim 0 (window validation) concludes and the plan is
-tagged `plan-v0.2`. This document is the canonical in-repo summary of the project's
-direction report (v0.2, 2026-11-25). If this file and the vault report disagree, this
-file wins for analysis decisions (and should be updated with a dated note).
+Status: **FROZEN**. Tagged `plan-v0.2` after Aim 0 (window validation) concluded with
+verdict B (qualified, 2026-11-27). This document is the canonical in-repo summary of the
+project's direction report (v0.2, 2026-11-25). If this file and the vault report disagree,
+this file wins for analysis decisions. Any change after the freeze requires a dated
+deviation note and (for confirmatory analyses) explicit re-tagging.
 
 Owner: project lead. Branch: `explore/encoding-dynamics`.
 
@@ -36,12 +37,17 @@ trajectory (geometry + flow field) → readout.
 - **H5 (optional) — Prior as initial condition.** Block prior shifts the starting point
   of the trajectory (0% contrast trials, $p_{left}$ 0.2/0.5/0.8).
 
-Primary tests are 2–3 of these (to be fixed at plan freeze). Lexicon: "task-variable
-encoding", not "sensory encoding".
+**Frozen primary tests (confirmatory, `plan-v0.2`): H1, H3, H4.**
+Reason: these three jointly test "where information is stored and whether it is readable"
+(geometry/gain, hidden null-space representation, readout), and they are robust to the
+movement confound quantified in Aim 0. **H2 is frozen as exploratory** (evidence-to-action
+rotation; restricted to the movement-safe early window, late rotation reported as
+movement-related), and H5 (prior as initial condition) remains exploratory. Lexicon:
+"task-variable encoding", not "sensory encoding".
 
 ## 2. Work packages
 
-### Aim 0 — Window validation (weeks 0–2) — **current P0-b**
+### Aim 0 — Window validation (weeks 0–2) — **completed 2026-11-27, verdict B (qualified)**
 
 Goal: decide whether the v1.0 80–560 ms contrast effect is a movement/choice-time
 by-product, and define the analysis window for every later aim.
@@ -107,12 +113,11 @@ figures: `results/aim0_motion_confound/figures/fig1-4`.
   p=0.40; equal-n centroid 46.3%, CI 37–57%); 20.5% of errors are truncated by the 2 s RT
   bound across the cohort.
 
-**Consequences for the plan (proposed, to be frozen with `plan-v0.2`):**
+**Frozen decisions from Aim 0 (`plan-v0.2`):**
 
-1. H2/H3 are restricted: "encoding" claims apply to the movement-safe early window
-   (recommended primary window ≤ 310 ms after stimulus, baseline −0.35 to −0.15 s); late
-   dynamics (>~300–400 ms) are reported as movement-related evidence–action coupling, not
-   as evidence accumulation.
+1. "Encoding" claims apply to the movement-safe early window **≤ 310 ms** after stimulus
+   (baseline −0.35 to −0.15 s). Late dynamics (>~300–400 ms) are reported as
+   movement-related evidence–action coupling, not as evidence accumulation.
 2. Aim 1 uses the movement-safe window as primary and reports the full 0–560 ms window
    descriptively; both stimulus-aligned and movement-aligned results are shown.
 3. The primary metric for movement-safe analyses is the noise-corrected separation energy;
@@ -120,7 +125,7 @@ figures: `results/aim0_motion_confound/figures/fig1-4`.
 4. Aim 1 error-trial analyses must account for the RT > 2 s truncation selection bias
    (median 20.5% of errors across sessions).
 
-### Aim 1 — Single-trial encoding model and variance decomposition (months 1–3)
+### Aim 1 — Single-trial encoding model and variance decomposition (months 1–3) — **current P1 pilot (starting 2026-12-02)**
 
 Goal: which task variables explain population activity, when, and how much — separating
 stimulus side, contrast, choice, movement, prior, history.
@@ -216,7 +221,25 @@ multi-area units. Only after Aims 1–4 are stable.
   CV and hyperparameter rules, statistical models and multiple-comparison strategy,
   sensitivity list, support/falsify criteria.
 
-## 5. Timeline
+## 4.1 Freeze record — `plan-v0.2` (2026-12-02)
+
+Frozen at the commit carrying this section; tag `plan-v0.2`. Changes to any of the
+following require a dated deviation note (and re-tagging for confirmatory analyses).
+
+| Item | Frozen decision |
+|---|---|
+| Primary (confirmatory) tests | **H1** (axis stability across contrast + gain scaling), **H3** (null-space representation vs matched-dimension null), **H4** (fixed readout across contrast; threshold-crossing predicts RT/choice) |
+| Exploratory | H2 (rotation; movement-safe early window only; late rotation = movement-related), H5 (prior as initial condition) |
+| Primary window | Movement-safe stimulus-aligned window **≤ 310 ms** (bin centers 0.07–0.31 s); baseline −0.35 to −0.15 s; 20 ms bins. Full 0–560 ms reported descriptively only. |
+| Primary metric | Noise-corrected separation energy `Q = mean_i[d_i² − s_Li²/n_L − s_Ri²/n_R]` for movement-safe analyses; raw RMS for v1.0 comparability only |
+| Aim 1 inclusion | 22 eligible MOs sessions / 18 subjects; 10 sessions with ≥50 units for LDS/geometry; unit quality 1.0; valid trials RT 0.08–2.0 s; errors and 0% trials included; per-session QC recorded before analysis |
+| Cross-validation | Trial-wise 5-fold (or leave-block-out); hyperparameters selected inside training folds only; no double dipping |
+| Statistics | Subject as inference unit; cluster-based sign-flip permutation (5000) for time series; Wilcoxon/Friedman for condition effects; FDR elsewhere; effect sizes with bootstrap CIs |
+| Sensitivity list | Raw/sqrt/z-score normalisation; 10/20/40 ms bins; movement-safe window variants (0.07–0.31 vs 0–0.31 s); RT covariate; ≥50-unit session subset |
+| Support criteria | H1: cross-contrast axis cosine above permutation null and gain contrast slope > 0 in the movement-safe window. H3: null-subspace decoding above matched random null (95th percentile) in most subjects. H4: readout generalises across contrast (within-contrast chance) and threshold time predicts RT with the correct sign. |
+| Falsify criteria | H1: axis orientation indistinguishable from split-half noise or no contrast-dependent gain. H3: null decoding at chance → report movement-related representation only. H4: no cross-contrast generalisation or no threshold–RT relation. |
+
+
 
 | Phase | Time | Content | Milestone |
 |---|---|---|---|
@@ -240,6 +263,6 @@ Cadence: biweekly results–decision log; monthly go/no-go review.
 - [ ] Per-session QC table (unit count, 6.25% error count, 0% trial count, 2 s
       truncation fraction) for the 22 eligible sessions.
       **Done — `results/aim0_motion_confound/tables/cohort_session_qc.csv`.**
-- [ ] Freeze plan v0.2 (tag) after the Aim 0 verdict. **Pending review.**
+- [ ] Freeze plan v0.2 (tag) after the Aim 0 verdict. **Done 2026-12-02 — tag `plan-v0.2`.**
 - [ ] Aim 1 pilot on 6 sessions (mixed unit counts) with `src/` minimal module
-      (trial/unit loader, design matrix, ridge encoding, trial-wise CV).
+      (trial/unit loader, design matrix, ridge encoding, trial-wise CV) — **in progress.**
