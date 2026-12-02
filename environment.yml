@@ -8,7 +8,7 @@
 #     matplotlib, scipy, sklearn (= scikit-learn). Standard-library imports
 #     (pathlib, re, datetime, gc, hashlib, traceback) are not listed.
 #   - Version pins are the exact versions installed in "neuro", which are the
-#     versions that produced the files under results/ and final_project/.
+#     versions that produced the files under results/.
 #     They are pinned for reproducibility; expect them to age.
 #   - jupyterlab / ipykernel are not imported by notebook code but are required
 #     to open and run the notebooks.

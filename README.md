@@ -10,7 +10,7 @@ The analysis progresses from session and unit quality control, through single-se
 
 ## Analysis framework
 
-![Analysis framework](final_project/figures/figure1/Figure1_overview.png)
+![Analysis framework](results/figures/figure1/Figure1_overview.png)
 
 ## Dataset and cohort selection
 
@@ -42,7 +42,7 @@ The session-screening workflow is documented in:
 
 To establish the population-level analysis framework, a representative MOs session was examined at progressively higher levels of organization, from individual spikes to high-dimensional population dynamics.
 
-![Representative MOs population dynamics](final_project/figures/figure2/Figure2_overview.png)
+![Representative MOs population dynamics](results/figures/figure2/Figure2_overview.png)
 
 **A. Single-unit activity.**  
 Stimulus-aligned raster plots and peri-stimulus time histograms (PSTHs) illustrate trial-by-trial and average firing responses of individual MOs neurons.
@@ -66,7 +66,7 @@ The representative single-session analyses are documented in:
 
 The single-session observations were next tested across the full MOs cohort. Repeated recording sessions from the same animal were first averaged within subject, yielding **18 subjects** for cross-subject inference.
 
-![Cross-subject magnitude effects](final_project/figures/figure3/Figure3_cross_subject_magnitude.png)
+![Cross-subject magnitude effects](results/figures/figure3/Figure3_cross_subject_magnitude.png)
 
 ### Population excursion increases with visual contrast
 
@@ -95,7 +95,7 @@ The cross-session analysis and subject-level statistics are documented in:
 
 The final analysis asked whether visual contrast affected not only the magnitude of stimulus-side population separation, but also its temporal emergence.
 
-![Temporal emergence of contrast-dependent separation](final_project/figures/figure4/Figure4_temporal_emergence.png)
+![Temporal emergence of contrast-dependent separation](results/figures/figure4/Figure4_temporal_emergence.png)
 
 ### Reliable separation is detected more frequently at higher contrast
 
@@ -215,7 +215,7 @@ files of their own, and no notebook depends on them.
 - `archive/01b_a_single_session_metadata_prototype.ipynb`
 - `archive/04b_pre_session_search_MOs.ipynb`
 
-Final multi-panel figures are assembled from notebook-generated results using scripts in `final_project/scripts/`.
+Final multi-panel figures are assembled from notebook-generated results using scripts in `scripts/`.
 
 Raw NWB files are not included in this repository; they are read directly from DANDI at run time (see [How to run](#how-to-run)).
 
@@ -285,7 +285,7 @@ jupyter lab notebooks
 
 ### 4. Final figures
 
-`final_project/scripts/make_figure{1,2,3,4}.py` assemble the multi-panel figures:
+`scripts/make_figure{1,2,3,4}.py` assemble the multi-panel figures:
 
 | Script | Inputs |
 | --- | --- |
@@ -294,34 +294,38 @@ jupyter lab notebooks
 | `make_figure3.py` | images in `results/cross_session_MOs/summary_figures/` (step 6) |
 | `make_figure4.py` | `results/cross_session_MOs/tables/` CSV and an image from `results/cross_session_MOs/summary_figures/` (step 6) |
 
-**Note:** these scripts contain absolute paths from the machine on which the analysis was
-performed (e.g. `D:\Ephys_analysis\ibl-population-dynamics\...`), so running them on a copy
-of the repository in another location requires updating those constants.
+**Note:** each script resolves its paths relative to its own location
+(`Path(__file__).resolve().parent`), so it can run from any checkout whose `results/`
+contains the inputs listed above. Running a script overwrites the corresponding tracked
+figures under `results/figures/figureN/`.
 
 ## Repository structure
 
 ```text
 ibl-mos-population-dynamics/
-├── AGENTS.md           # working contract / output conventions (explore branch)
-├── notebooks/          # Analysis notebooks
-│   └── archive/        # Exploratory notebooks kept for reference (not part of the pipeline)
-├── docs/               # Research plan and decision records (explore branch)
-├── src/                # Reusable analysis modules (explore branch, e.g. src/iblmos)
-├── scripts/            # Reproducible standalone analyses (explore branch, Aim 0)
-├── results/            # Intermediate tables and notebook-generated figures
-│   ├── aim0_motion_confound/   # Aim 0 window-validation deliverables (explore branch)
-│   └── aim1_encoding_pilot/    # Aim 1 pilot deliverables (explore branch)
-├── final_project/
-│   ├── figures/        # Final Figures 1–4
-│   └── scripts/        # Scripts for assembling final figures
-├── environment.yml     # Pinned analysis environment
-├── README.md
-└── LICENSE
+├── AGENTS.md           # working contract / output conventions
+├── README.md           # v1.0 publication description
+├── pyproject.toml      # package metadata (src layout) and test configuration
+├── environment.yml     # pinned analysis environment
+├── configs/            # dataset identity, paths and analysis constants (YAML)
+├── docs/               # research plan and decision records
+├── notebooks/          # pipeline notebooks (01–08)
+│   └── archive/        # early exploration, not part of the pipeline
+├── src/ibl_mos/        # reusable modules (config, data, metrics, encoding, plotting)
+├── scripts/            # reproducible analyses and final-figure assembly
+├── tests/              # unittest suite pinning the v1.0 numeric contract
+├── results/            # tracked outputs: figures and summary tables
+│   ├── figures/                              # final Figures 1–4 and single-session figures
+│   ├── cross_session_MOs/                     # cross-session summary tables
+│   ├── aim0_motion_confound/                  # Aim 0 deliverables
+│   └── aim1_encoding_pilot/                   # Aim 1 pilot deliverables
+├── cache/              # DANDI read cache (git-ignored, created at run time)
+└── data/               # local raw data (git-ignored, currently empty)
 ```
 
 `cache/` (the local DANDI read cache) is created at run time and is git-ignored.
-The `docs/`, `src/`, `scripts/` directories, `AGENTS.md` and `results/aim0_motion_confound/`
-exist on the `explore/encoding-dynamics` branch and are not part of the v1.0 pipeline.
+The `configs/`, `src/`, `scripts/`, `tests/` and `docs/` trees belong to the research
+branch; `main` (tag `v1.0`) keeps the original notebook-only pipeline.
 
 ## Exploration branch: Aim 0 window validation
 

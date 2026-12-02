@@ -44,13 +44,15 @@ Obsidian vault and `docs/research-plan.md` is the canonical, citable version.
 ibl-population-dynamics/
 ├── AGENTS.md              # this file
 ├── README.md              # v1.0 publication description
+├── pyproject.toml         # package metadata (src layout) + test config
+├── configs/               # dataset identity, paths, analysis constants (YAML)
 ├── docs/research-plan.md  # current plan (v0.2 draft → tag plan-v0.2)
 ├── notebooks/             # pipeline, run from this directory (Path.cwd().parent = repo root)
 │   └── archive/           # early exploration, not part of the pipeline
-├── src/                   # new modular analysis code (create it; keep notebooks thin)
-├── scripts/               # standalone reproducible analyses (new work goes here)
-├── results/               # tracked summary tables/figures; heavy intermediates gitignored
-├── final_project/scripts/ # figure assembly (absolute paths from the original machine)
+├── src/ibl_mos/           # reusable modules (config, data, metrics, encoding, plotting)
+├── scripts/               # reproducible analyses (aim0_*, aim1_*) + figure assembly (make_figure*)
+├── tests/                 # unittest suite pinning the v1.0 numeric contract
+├── results/               # tracked outputs: figures/ and summary tables; heavy intermediates gitignored
 ├── cache/remfile/         # DANDI read cache (gitignored)
 └── data/                  # local raw data (gitignored, currently empty)
 ```
@@ -194,3 +196,10 @@ low unit counts. For every session, first record: unit count, 6.25%-contrast err
   are not in the cached trial tables, so this block must be completed before cohort
   expansion or interpretation of the decomposition. Pilot boundary respected (no cohort
   expansion yet).
+- `2026-12-02`: branch `refactor/repo-layout` created from `explore/encoding-dynamics`
+  for a layout refactor. **P1**: `src/iblmos` → `src/ibl_mos`; analysis constants moved
+  to `configs/analysis.yaml` and dataset/path identity to `configs/pipeline.yaml`
+  (single source of truth, same import surface); `pyproject.toml` and a `tests/` suite
+  added that pin every v1.0 number. **P2a**: final figures moved to
+  `results/figures/figure{1..4}/`, figure-assembly scripts moved to `scripts/`, and
+  their absolute paths replaced by repo-relative ones. No analysis numbers changed.

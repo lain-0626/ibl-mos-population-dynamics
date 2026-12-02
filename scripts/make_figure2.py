@@ -7,10 +7,13 @@ import matplotlib.pyplot as plt
 # 1. Input paths
 # ============================================================
 SCRIPT_DIR = Path(__file__).resolve().parent
-PROJECT_DIR = SCRIPT_DIR.parent
+REPO_ROOT = SCRIPT_DIR.parent
 
-RESULTS_DIR = Path(
-    r"D:\Ephys_analysis\ibl-population-dynamics\results\figures\Secondary_motor_area_4d8c7767"
+RESULTS_DIR = (
+    REPO_ROOT
+    / "results"
+    / "figures"
+    / "Secondary_motor_area_4d8c7767"
 )
 
 
@@ -39,7 +42,8 @@ RMS_PATH = (
 # ============================================================
 
 OUTPUT_DIR = (
-    PROJECT_DIR
+    REPO_ROOT
+    / "results"
     / "figures"
     / "figure2"
 )
