@@ -37,23 +37,28 @@ import matplotlib.pyplot as plt
 # ============================================================
 
 SCRIPT_DIR = Path(__file__).resolve().parent
-PROJECT_DIR = SCRIPT_DIR.parent
+REPO_ROOT = SCRIPT_DIR.parent
 
 
-TABLE_DIR = Path(
-    r"D:\Ephys_analysis\ibl-population-dynamics"
-    r"\results\cross_session_MOs\tables"
+TABLE_DIR = (
+    REPO_ROOT
+    / "results"
+    / "cross_session_MOs"
+    / "tables"
 )
 
 
-SUMMARY_FIGURE_DIR = Path(
-    r"D:\Ephys_analysis\ibl-population-dynamics"
-    r"\results\cross_session_MOs\summary_figures"
+SUMMARY_FIGURE_DIR = (
+    REPO_ROOT
+    / "results"
+    / "cross_session_MOs"
+    / "summary_figures"
 )
 
 
 OUTPUT_DIR = (
-    PROJECT_DIR
+    REPO_ROOT
+    / "results"
     / "figures"
     / "figure4"
 )

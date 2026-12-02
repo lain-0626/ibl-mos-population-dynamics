@@ -19,7 +19,7 @@ from dataclasses import dataclass
 import numpy as np
 import pandas as pd
 
-from iblmos import config, data
+from ibl_mos import config, data
 
 # Model blocks (column names into the design matrix).
 BLOCKS = {

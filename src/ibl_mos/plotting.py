@@ -9,7 +9,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from iblmos import config
+from ibl_mos import config
 
 
 def setup_style() -> None:

@@ -10,7 +10,7 @@ The analysis progresses from session and unit quality control, through single-se
 
 ## Analysis framework
 
-![Analysis framework](final_project/figures/figure1/Figure1_overview.png)
+![Analysis framework](results/figures/figure1/Figure1_overview.png)
 
 ## Dataset and cohort selection
 
@@ -42,7 +42,7 @@ The session-screening workflow is documented in:
 
 To establish the population-level analysis framework, a representative MOs session was examined at progressively higher levels of organization, from individual spikes to high-dimensional population dynamics.
 
-![Representative MOs population dynamics](final_project/figures/figure2/Figure2_overview.png)
+![Representative MOs population dynamics](results/figures/figure2/Figure2_overview.png)
 
 **A. Single-unit activity.**  
 Stimulus-aligned raster plots and peri-stimulus time histograms (PSTHs) illustrate trial-by-trial and average firing responses of individual MOs neurons.
@@ -66,7 +66,7 @@ The representative single-session analyses are documented in:
 
 The single-session observations were next tested across the full MOs cohort. Repeated recording sessions from the same animal were first averaged within subject, yielding **18 subjects** for cross-subject inference.
 
-![Cross-subject magnitude effects](final_project/figures/figure3/Figure3_cross_subject_magnitude.png)
+![Cross-subject magnitude effects](results/figures/figure3/Figure3_cross_subject_magnitude.png)
 
 ### Population excursion increases with visual contrast
 
@@ -95,7 +95,7 @@ The cross-session analysis and subject-level statistics are documented in:
 
 The final analysis asked whether visual contrast affected not only the magnitude of stimulus-side population separation, but also its temporal emergence.
 
-![Temporal emergence of contrast-dependent separation](final_project/figures/figure4/Figure4_temporal_emergence.png)
+![Temporal emergence of contrast-dependent separation](results/figures/figure4/Figure4_temporal_emergence.png)
 
 ### Reliable separation is detected more frequently at higher contrast
 
@@ -215,7 +215,7 @@ files of their own, and no notebook depends on them.
 - `archive/01b_a_single_session_metadata_prototype.ipynb`
 - `archive/04b_pre_session_search_MOs.ipynb`
 
-Final multi-panel figures are assembled from notebook-generated results using scripts in `final_project/scripts/`.
+Final multi-panel figures are assembled from notebook-generated results using scripts in `scripts/`.
 
 Raw NWB files are not included in this repository; they are read directly from DANDI at run time (see [How to run](#how-to-run)).
 
@@ -261,12 +261,12 @@ jupyter lab notebooks
 
 | Step | Notebook | Reads | Writes |
 | --- | --- | --- | --- |
-| 1 | `01_session_inventory` | DANDI | `results/session_inventory.csv` |
-| 2 | `02_global_session_region_inventory` | `results/session_inventory.csv`, DANDI | `results/global_inventory/` (4 CSV files) |
-| 3 | `03_select_candidate_sessions` | step 2 outputs | `results/candidate_sessions/` (3 CSV files) |
-| 4a | `04a_extract_prototype_session` (VISp) | `VISp_eligible_sessions.csv`, DANDI | `results/prototype_sessions/e349a2e7-981c-4347-8e5e-5d5fffe38534/` (5 files) |
+| 1 | `01_session_inventory` | DANDI | `data/derived/session_inventory.csv` |
+| 2 | `02_global_session_region_inventory` | `data/derived/session_inventory.csv`, DANDI | `data/derived/global_inventory/` (4 CSV files) |
+| 3 | `03_select_candidate_sessions` | step 2 outputs | `data/derived/candidate_sessions/` (3 CSV files) |
+| 4a | `04a_extract_prototype_session` (VISp) | `VISp_eligible_sessions.csv`, DANDI | `data/derived/prototype_sessions/e349a2e7-981c-4347-8e5e-5d5fffe38534/` (5 files) |
 | 5a | `05a_single_session_population_dynamics_VISp` | step 4a outputs | `results/figures/Primary_visual_area_e349a2e7/` |
-| 4b | `04b_extract_prototype_session` (MOs) | step 2 outputs, DANDI | `results/prototype_sessions/4d8c7767-981c-4347-8e5e-5d5fffe38534/` (5 files) |
+| 4b | `04b_extract_prototype_session` (MOs) | step 2 outputs, DANDI | `data/derived/prototype_sessions/4d8c7767-981c-4347-8e5e-5d5fffe38534/` (5 files) |
 | 5b | `05b_single_session_population_dynamics_MOs` | step 4b outputs | `results/figures/Secondary_motor_area_4d8c7767/` |
 | 6 | `06_cross-session_batch_analysis_MOs` | step 2 outputs, DANDI | `results/cross_session_MOs/` |
 | 7 | `07_aim0_window_validation` (explore branch only) | Aim 0 outputs | none (read-only QC notebook) |
@@ -274,7 +274,7 @@ jupyter lab notebooks
 
 - After step 2 the *3 → 4a → 5a* (VISp) and *4b → 5b* (MOs) branches are independent.
 - Step 6 is independent of the 4/5 branch: it re-extracts every MOs session itself and
-  caches per-session intermediates under `results/cross_session_MOs/session_results/`
+  caches per-session intermediates under `data/derived/cross_session_MOs/session_results/`
   (git-ignored).
 - Steps `03`, `05a` and `05b` do not read from DANDI; they only need local files.
 - Step `07` exists only on the `explore/encoding-dynamics` branch. It is a thin reader/QC
@@ -285,7 +285,7 @@ jupyter lab notebooks
 
 ### 4. Final figures
 
-`final_project/scripts/make_figure{1,2,3,4}.py` assemble the multi-panel figures:
+`scripts/make_figure{1,2,3,4}.py` assemble the multi-panel figures:
 
 | Script | Inputs |
 | --- | --- |
@@ -294,34 +294,43 @@ jupyter lab notebooks
 | `make_figure3.py` | images in `results/cross_session_MOs/summary_figures/` (step 6) |
 | `make_figure4.py` | `results/cross_session_MOs/tables/` CSV and an image from `results/cross_session_MOs/summary_figures/` (step 6) |
 
-**Note:** these scripts contain absolute paths from the machine on which the analysis was
-performed (e.g. `D:\Ephys_analysis\ibl-population-dynamics\...`), so running them on a copy
-of the repository in another location requires updating those constants.
+**Note:** each script resolves its paths relative to its own location
+(`Path(__file__).resolve().parent`), so it can run from any checkout whose `results/`
+contains the inputs listed above. Running a script overwrites the corresponding tracked
+figures under `results/figures/figureN/`.
 
 ## Repository structure
 
 ```text
 ibl-mos-population-dynamics/
-├── AGENTS.md           # working contract / output conventions (explore branch)
-├── notebooks/          # Analysis notebooks
-│   └── archive/        # Exploratory notebooks kept for reference (not part of the pipeline)
-├── docs/               # Research plan and decision records (explore branch)
-├── src/                # Reusable analysis modules (explore branch, e.g. src/iblmos)
-├── scripts/            # Reproducible standalone analyses (explore branch, Aim 0)
-├── results/            # Intermediate tables and notebook-generated figures
-│   ├── aim0_motion_confound/   # Aim 0 window-validation deliverables (explore branch)
-│   └── aim1_encoding_pilot/    # Aim 1 pilot deliverables (explore branch)
-├── final_project/
-│   ├── figures/        # Final Figures 1–4
-│   └── scripts/        # Scripts for assembling final figures
-├── environment.yml     # Pinned analysis environment
-├── README.md
+├── AGENTS.md           # working contract / output conventions
+├── README.md           # v1.0 publication description
+├── pyproject.toml      # package metadata (src layout) and test configuration
+├── environment.yml     # pinned analysis environment
+├── configs/            # dataset identity, paths and analysis constants (YAML)
+├── docs/               # research plan and decision records
+├── notebooks/          # pipeline notebooks (01–08)
+│   └── archive/        # early exploration, not part of the pipeline
+├── src/ibl_mos/        # reusable modules (preprocessing, dynamics, stats, encoding, config, data, metrics, plotting)
+├── scripts/            # reproducible analyses and final-figure assembly
+├── tests/              # unittest suite pinning the v1.0 numeric contract
+├── results/            # tracked outputs: final figures and summary tables only
+│   ├── figures/                              # final Figures 1–4 and single-session figures
+│   ├── cross_session_MOs/                     # cross-session summary tables
+│   ├── aim0_motion_confound/                  # Aim 0 deliverables
+│   └── aim1_encoding_pilot/                   # Aim 1 pilot deliverables
+├── data/               # derived/ = tracked pipeline inputs; raw/ = local only (git-ignored)
+├── cache/              # DANDI read cache (git-ignored, created at run time)
 └── LICENSE
 ```
 
 `cache/` (the local DANDI read cache) is created at run time and is git-ignored.
-The `docs/`, `src/`, `scripts/` directories, `AGENTS.md` and `results/aim0_motion_confound/`
-exist on the `explore/encoding-dynamics` branch and are not part of the v1.0 pipeline.
+`data/derived/` is tracked on purpose (see [`data/derived/README.md`](data/derived/README.md)):
+it holds the extracted sessions, inventories and candidate lists that the pipeline notebooks
+read back, so a fresh clone can run the single-session analyses without re-extracting from
+DANDI. `data/raw/` and `data/derived/cross_session_MOs/session_results/` are local only.
+The `configs/`, `src/`, `scripts/`, `tests/` and `docs/` trees belong to the research
+branch; `main` (tag `v1.0`) keeps the original notebook-only pipeline.
 
 ## Exploration branch: Aim 0 window validation
 

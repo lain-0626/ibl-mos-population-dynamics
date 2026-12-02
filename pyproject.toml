@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ibl-mos"
+version = "0.1.0"
+description = "Analysis code for IBL Brain-Wide Map MOs population dynamics and task-variable encoding"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+# Runtime dependencies are pinned in environment.yml. This list stays unpinned
+# on purpose: the package must be importable in the project environment without
+# installing anything new.
+dependencies = [
+  "numpy",
+  "pandas",
+  "scipy",
+  "scikit-learn",
+  "pyyaml",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+# pytest is not installed in the project environment; the tests also run with
+# the standard library: python -m unittest discover -s tests -t .
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+markers = [
+  "slow: tests that need the cached per-session data under results/ or data/derived/",
+]

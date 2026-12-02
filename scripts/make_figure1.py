@@ -12,7 +12,7 @@ D. Population-analysis workflow
 
 Outputs
 -------
-final_project/figures/figure1/
+results/figures/figure1/
     Figure1_overview.png
     Figure1_overview.pdf
     Figure1_overview.svg
@@ -46,10 +46,13 @@ from matplotlib.patches import (
 # ============================================================
 
 SCRIPT_DIR = Path(__file__).resolve().parent
-PROJECT_DIR = SCRIPT_DIR.parent
+REPO_ROOT = SCRIPT_DIR.parent
 
+# Final multi-panel figures live under results/figures/ (repo-relative; no
+# machine-specific absolute paths).
 OUTPUT_DIR = (
-    PROJECT_DIR
+    REPO_ROOT
+    / "results"
     / "figures"
     / "figure1"
 )
